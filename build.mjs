@@ -218,8 +218,8 @@ function jsonLd(t, lang) {
   const person = (id, name, user, alt, job, photo, links) => ({ '@type': 'Person', '@id': `${SITE_URL}/#${id}`, name, alternateName: [user, ...alt], jobTitle: job, image: img(photo), worksFor: { '@id': org }, sameAs: links });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': org, name: 'Protocol: Anomaly', alternateName: ['Protocol Anomaly', 'PA'], url: `${SITE_URL}/`, email: EMAIL, logo: img('logo-512.png'), image: img('share.jpg'), description: t.desc, address: { '@type': 'PostalAddress', addressCountry: 'IT' }, founder: [{ '@id': `${SITE_URL}/#cookledeveioper` }, { '@id': `${SITE_URL}/#nexvon` }], sameAs: [LINKS.community, LINKS.discord, LINKS.youtube, LINKS.tiktok, LINKS.instagram] },
-    person('nexvon', 'Oliver B.', 'Nexvon', [], 'Roblox developer', 'nexvon-photo.jpg', [LINKS.nexvon, LINKS.liOliver]),
-    person('cookledeveioper', 'Andrea D.', 'CookleDeveIoper', ['CookleDeveloper', 'Cookie'], 'Roblox game designer, 3D modeller and builder', 'cookledeveioper-photo.jpg', [LINKS.cookie, LINKS.liAndrea]),
+    person('nexvon', 'Oliver B.', 'Nexvon', [], 'Roblox developer', 'nexvon-photo.jpg', [LINKS.nexvon]),
+    person('cookledeveioper', 'Andrea D.', 'CookleDeveIoper', ['CookleDeveloper', 'Cookie'], 'Roblox game designer, 3D modeller and builder', 'cookledeveioper-photo.jpg', [LINKS.cookie]),
     { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: 'Protocol: Anomaly', inLanguage: Object.values(T).map(x => x.tag), publisher: { '@id': org } },
     ...GAMES.map(g => ({ '@type': 'VideoGame', name: g.name, url: gameUrl(g), image: img(`${g.id}.webp`), description: t.games[g.id], gamePlatform: 'Roblox', genre: 'Puzzle', inLanguage: t.tag, author: { '@id': org } })),
     { '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
