@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>This page escaped | Protocol: Anomaly</title>
-<meta name="description" content="Nexvon and CookleDeveIoper are a duo of Roblox developers from Italy. They make Detective Duck, Bring Back The Sun! and more, with over 104 million visits.">
+<meta name="description" content="CookleDeveIoper and Nexvon are a duo of Roblox developers from Italy. They make Detective Duck, Bring Back The Sun! and more, with over 104 million visits.">
 <meta name="theme-color" content="#0b1f8f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Protocol: Anomaly">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="This page escaped | Protocol: Anomaly">
-<meta property="og:description" content="Nexvon and CookleDeveIoper are a duo of Roblox developers from Italy. They make Detective Duck, Bring Back The Sun! and more, with over 104 million visits.">
+<meta property="og:description" content="CookleDeveIoper and Nexvon are a duo of Roblox developers from Italy. They make Detective Duck, Bring Back The Sun! and more, with over 104 million visits.">
 <meta property="og:url" content="https://protocolanomaly.github.io/">
 <meta property="og:image" content="https://protocolanomaly.github.io/assets/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,16 +22,21 @@
 <link rel="preload" href="https://protocolanomaly.github.io/assets/rammetto-one.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="robots" content="noindex">
 <style>@font-face{font-family:Rammetto One;src:url(https://protocolanomaly.github.io/assets/rammetto-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rammetto One;src:url(https://protocolanomaly.github.io/assets/rammetto-one-latin-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20C0}
 @font-face{font-family:Montserrat;src:url(https://protocolanomaly.github.io/assets/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--blue:#1432c8;--deep:#0b1f8f;--cream:#fffdf0;--cyan:#4dfaff;--ink:#0a1450;--c:28px}
+@font-face{font-family:Montserrat;src:url(https://protocolanomaly.github.io/assets/montserrat-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AA,U+20AD-20C0}
+@font-face{font-family:Montserrat;src:url(https://protocolanomaly.github.io/assets/montserrat-vietnamese.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Montserrat;src:url(https://protocolanomaly.github.io/assets/montserrat-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--disp:"Rammetto One","Arial Black",sans-serif;--dw:400;color-scheme:light;--blue:#1432c8;--deep:#0b1f8f;--cream:#fffdf0;--cyan:#4dfaff;--ink:#0a1450;--c:28px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--blue);color:var(--cream);font:500 17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
 img,svg{display:block;max-width:100%}img{height:auto}
-h1,h2,h3{font-family:"Rammetto One","Arial Black",sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+html.plain{--disp:Montserrat,system-ui,sans-serif;--dw:900}html.plain :is(h1,h2,h3){line-height:1.25}:lang(ko){word-break:keep-all}:lang(ja){word-break:auto-phrase}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--dw);line-height:1.12;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4.4vw,52px)}p{margin:0;text-wrap:pretty}
 a{color:inherit}:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:20;background:var(--cream);color:var(--ink);padding:10px 16px}
+.skip{position:absolute;top:-99px;inset-inline-start:12px}.skip:focus{top:12px;z-index:20;background:var(--cream);color:var(--ink);padding:10px 16px}
 .w{max-width:1240px;margin-inline:auto}
 .band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
 .cut{clip-path:polygon(var(--c) 0,100% 0,100% 100%,0 100%,0 var(--c))}
@@ -41,10 +46,17 @@ a{color:inherit}:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 
 header{position:sticky;top:0;z-index:10;background:var(--deep);padding:0 max(3vw,16px)}
-header .w{display:flex;align-items:center;gap:8px 28px;min-height:64px}
-.home{display:flex;align-items:center;min-height:44px;margin-right:auto}.home svg{width:72px;fill:var(--cream)}
-header nav{display:flex;gap:4px}header nav a,.lang{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:700;font-size:15px}
-header nav a:hover,.lang:hover{color:var(--cyan)}
+header .w{position:relative;display:flex;align-items:center;gap:8px 28px;min-height:64px}
+.home{display:flex;align-items:center;min-height:44px;margin-inline-end:auto}.home svg{width:72px;fill:var(--cream)}
+header nav{display:flex;gap:4px}header nav a,.langs summary{display:flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:700;font-size:15px}
+header nav a:hover,.langs summary:hover{color:var(--cyan)}
+.langs summary{gap:8px;cursor:pointer;list-style:none}.langs summary::-webkit-details-marker{display:none}
+.langs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.langs .short{display:none}
+.panel{position:absolute;top:100%;inset-inline-end:0;width:min(600px,100%);max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain;background:var(--cream);color:var(--ink);padding:20px;box-shadow:0 18px 40px #050b3d66}
+.panel b,.panel .all summary{font-weight:800;font-size:15px}.panel>div+div,.panel .all{margin-top:18px}.panel .all summary{color:var(--blue);padding:0}.panel .all summary:hover{color:var(--ink)}.panel .all summary::before{content:"+";font-size:20px}.panel .all[open] summary::before{content:"–"}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:2px 8px;margin:6px -10px 0}
+.set a{display:flex;align-items:center;min-height:44px;padding:4px 10px;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none}.set a:hover{background:var(--cyan)}.set [aria-current]{background:var(--blue);color:var(--cream)}
+.sug a{background:#dcfcff}.sug{gap:8px;margin-inline:0}
 
 .hero{position:relative;overflow:hidden;min-height:min(calc(100svh - 64px),920px);display:grid;justify-items:center;align-content:start;padding:0 20px 56px;text-align:center;background:radial-gradient(62% 72% at 72% 40%,#5470de 0,#2f4cd6 48%,transparent 100%),linear-gradient(180deg,#1029b4,#1838dc)}
 .hero>*{position:relative}
@@ -52,7 +64,7 @@ header nav a:hover,.lang:hover{color:var(--cyan)}
 .hero .duck,.hero .mouse{position:absolute;bottom:0;width:auto}
 .hero .duck{left:0;height:min(68svh,42vw,640px)}.hero .mouse{right:0;height:min(48svh,30vw,450px)}
 .hero .mark{width:min(44vw,48svh,460px);fill:var(--cream);filter:drop-shadow(4px 5px 0 #0b1f8f)}
-.word{font-family:"Rammetto One","Arial Black",sans-serif;color:var(--cyan);font-size:min(3.35vw,3.65svh,35px);letter-spacing:.06em;line-height:1;margin-top:18px;white-space:nowrap}
+.word{direction:ltr;font-family:"Rammetto One","Arial Black",sans-serif;color:var(--cyan);font-size:min(3.35vw,3.65svh,35px);letter-spacing:.06em;line-height:1;margin-top:18px;white-space:nowrap}
 .hero h1{font-size:clamp(26px,2.9vw,40px);max-width:15em;margin-top:26px}
 .hero .lead{max-width:33em;margin-top:14px}.hero .btns{justify-content:center;margin-top:24px}
 .conf{position:absolute;inset:0;overflow:hidden}.conf i{position:absolute;width:9px;height:17px;animation:drift 7s ease-in-out infinite alternate}
@@ -61,8 +73,8 @@ header nav a:hover,.lang:hover{color:var(--cyan)}
 
 .stats{background:var(--cream);color:var(--ink);padding-block:clamp(36px,5vw,60px)}
 .stats dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0}
-.stats div{display:flex;flex-direction:column}.stats dt{order:2;font-weight:600;line-height:1.4;margin-top:8px}
-.stats dd{margin:0;font:400 clamp(26px,3.1vw,44px)/1 "Rammetto One","Arial Black",sans-serif;color:var(--blue);white-space:nowrap}
+.stats div{display:flex;flex-direction:column}.stats dt{order:2;font-weight:600;line-height:1.4;margin-top:8px;hyphens:auto;overflow-wrap:break-word}
+.stats dd{margin:0;font:var(--dw) clamp(26px,3.1vw,44px)/1 var(--disp);color:var(--blue);white-space:nowrap}
 .note{font-size:14px;margin-top:24px}
 
 .games{background:var(--blue)}
@@ -89,21 +101,22 @@ header nav a:hover,.lang:hover{color:var(--cyan)}
 
 .story{background:var(--deep)}
 .story ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,56px)}
-.story b{display:block;font:400 clamp(21px,2vw,26px)/1.2 "Rammetto One","Arial Black",sans-serif;color:var(--cyan);margin-bottom:8px}
+.story b{display:block;font:var(--dw) clamp(21px,2vw,26px)/1.2 var(--disp);color:var(--cyan);margin-bottom:8px}
 
 .faq{background:var(--cyan);color:var(--ink)}
-.faq .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,88px)}
+.faq h2{font-size:clamp(28px,3.3vw,44px)}.faq .w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px clamp(32px,6vw,88px)}
 .faq h3{font:800 20px/1.35 Montserrat,system-ui,sans-serif}.faq h3+p{margin:6px 0 28px;max-width:40em}.faq div p:last-child{margin-bottom:0}
 
 .contact{position:relative;overflow:hidden;background:linear-gradient(180deg,#1838dc,#1029b4)}
 .contact .in{max-width:620px}.contact p{margin:16px 0 26px;font-size:18px}
 .contact .mouse{position:absolute;right:0;bottom:0;height:88%;width:auto}
+[dir=rtl] .contact .mouse{right:auto;left:0;transform:scaleX(-1)}
 footer{background:var(--deep);padding:36px max(5vw,20px);font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}footer svg{width:84px;fill:var(--cream)}
 footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;align-items:center;min-height:44px;font-weight:700}footer p{flex:1 1 100%;max-width:60em}
 
 @media(max-width:900px){
- header .w{gap:4px}header nav a,.lang{padding:0 9px}header nav a:nth-child(n+3){display:none}
+ header .w{gap:4px}header nav a,.langs summary{padding:0 9px}.langs .long{display:none}.langs .short{display:block}header nav a:nth-child(n+3){display:none}
  .conf{inset:0 0 auto;height:min(92vw,560px)}
  .hero{min-height:0;padding-bottom:calc(min(64vw,430px) + 24px)}
  .hero .rac{height:auto;width:min(66vw,400px)}.hero .mark{width:min(66vw,400px)}.word{font-size:min(5vw,30px);margin-top:16px}

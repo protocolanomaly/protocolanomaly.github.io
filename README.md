@@ -1,9 +1,14 @@
 # Protocol: Anomaly website
 
-The finished site is in `docs/` (English at `/`, Italian at `/it/`). No cookies, no trackers, no server needed.
+The finished site is in `docs/`: English at `/`, 15 more languages at `/it/`, `/de/` and so on. No cookies, no trackers, no server needed.
 
 ## Change something
-Edit the texts, numbers or links at the top of `build.mjs`, then run `node build.mjs`. Images are in `docs/assets/`.
+- Texts: `lang/<language>.txt`, one `key = text` per line. Keep the same keys in every file.
+- Numbers, links, email and design: `build.mjs`. Images: `docs/assets/`.
+- Then run `node build.mjs`, commit and push.
+
+## How the language is chosen
+`lang.js` uses the visitor's time zone (their location) and their browser languages, and only on the main address. A language picked in the menu is remembered on that device. To add a language, add its file in `lang/` and a line in `LANGS` in `build.mjs`.
 
 ## Publish for free: https://protocolanomaly.github.io
 1. Create a free GitHub organization named `protocolanomaly`: https://github.com/account/organizations/new?plan=free
@@ -12,7 +17,7 @@ Edit the texts, numbers or links at the top of `build.mjs`, then run `node build
 
 ## Get found on Google
 1. Add the address in Google Search Console: https://search.google.com/search-console
-2. Submit `sitemap.xml` there and request indexing for `/` and `/it/`.
+2. Submit `sitemap.xml` there and request indexing for `/`, `/it/` and `/de/`.
 3. Link the site from both LinkedIn profiles, TikTok, Instagram and Discord.
 
 ## Move to your own domain later
