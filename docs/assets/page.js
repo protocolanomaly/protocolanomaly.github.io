@@ -24,9 +24,26 @@
   });
 
   var live = document.querySelector('.live'), lang = document.documentElement.lang + '-u-nu-latn';
-  var DATA = 'https://raw.githubusercontent.com/protocolanomaly/protocolanomaly.github.io/data/players.json';
+  // Our own service first (worker/), then the copy kept on GitHub.
+  var API = 'https://api.protocolanomaly.com', DATA = [API + '/', 'https://raw.githubusercontent.com/protocolanomaly/protocolanomaly.github.io/data/players.json'];
   function num(n) { return new Intl.NumberFormat(lang, { useGrouping: 'always' }).format(n); }
+  function month(d, style) { return new Intl.DateTimeFormat(lang, { month: style, year: 'numeric', timeZone: 'UTC' }).format(d); }
+  // The visits and the last point of the story follow the numbers from Roblox, so a new month shows up by itself.
+  function current(d) {
+    var n = Math.floor(d.visits / 1e6), now = new Date(d.time * 1000); if (!(n >= 104)) return;
+    [].forEach.call(document.querySelectorAll('.mv'), function (e) {
+      var f = e.dataset.f, east = f.match(/1([億억] ?)400/);
+      e.textContent = east ? Math.floor(n / 100) + east[1] + n % 100 * 100 + f.slice(-1) : /[.,]/.test(f) ? (n / 100).toFixed(2).replace('.', f.charAt(1)) : n;
+    });
+    [].forEach.call(document.querySelectorAll('.month'), function (e) {
+      var was = new Date(e.dataset.was + '-15'); if (now < was) return;
+      if (e.tagName === 'B') { var m = month(now, 'short'); e.textContent = m.charAt(0).toLocaleUpperCase(lang) + m.slice(1); }
+      else e.textContent = e.textContent.replace(month(was, 'long'), month(now, 'long'));
+      e.dataset.was = now.toISOString().slice(0, 7);
+    });
+  }
   function draw(d) {
+    current(d);
     // An old number is not "right now": show nothing instead.
     var old = Date.now() / 1000 - d.time > 5400;
     live.hidden = old || !d.total;
@@ -42,7 +59,20 @@
     live.querySelector('.line').setAttribute('d', 'M' + line);
     live.querySelector('.area').setAttribute('d', 'M' + line + 'L600 120L0 120Z');
   }
-  function load() { if (!document.hidden) fetch(DATA + '?t=' + Math.floor(Date.now() / 300000)).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(draw).catch(function () {}); }
+  function get(i) { return fetch(DATA[i] + '?t=' + Math.floor(Date.now() / 300000)).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(draw).catch(function () { if (DATA[i + 1]) return get(i + 1); }); }
+  function load() { if (!document.hidden) get(0); }
   load(); setInterval(load, 300000);
   document.addEventListener('visibilitychange', load);
+
+  // The contact form. If sending fails, the message opens in the visitor's own mail app, so nothing typed is lost.
+  var form = document.querySelector('.write'), said = form && form.querySelector('.said'), opened = Date.now();
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = form.elements, button = form.querySelector('button'), msg = { email: f.email.value.trim(), title: f.title.value.trim(), text: f.text.value.trim(), website: f.website.value, ms: Date.now() - opened };
+    button.disabled = true; said.hidden = true;
+    fetch(API + '/contact', { method: 'POST', body: JSON.stringify(msg) }).then(function (r) { if (!r.ok) throw 0; form.reset(); said.textContent = form.dataset.ok; }).catch(function () {
+      said.textContent = form.dataset.no.replace('{m}', form.dataset.mail);
+      location.href = 'mailto:' + form.dataset.mail + '?subject=' + encodeURIComponent(msg.title) + '&body=' + encodeURIComponent(msg.text);
+    }).then(function () { button.disabled = false; said.hidden = false; });
+  });
 })();

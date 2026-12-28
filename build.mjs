@@ -77,7 +77,7 @@ function load(l) {
   const facts = (where, langs, tools) => [[x.based, where], [x.speaks, speak(langs)], [x.works, tools]];
   return {
     ...x, ...o, tag: o.tag || l, path: l === 'en' ? '/' : `/${l}/`,
-    nav: { games: x.nav1, brands: x.nav5, portfolio: 'Portfolio', team: x.nav2, story: x.nav3, faq: x.nav4 },
+    nav: { games: x.nav1, brands: x.nav5, portfolio: 'Portfolio', team: x.nav2, story: x.nav3, faq: x.nav4, contact: x.nav6 },
     stats: [[o.big, x.s1], [l === 'en' ? '468K+' : `${num(468000)}+`, x.s2], [num(11000), x.s3], [x.s4n, x.s4]],
     playGame: g => fill(x.playG, { g }),
     visits: v => fill(x.visits, { n: (wide ? num(Math.round(v * 100)) : num(v)) + o.m }),
@@ -92,6 +92,8 @@ function load(l) {
 const T = Object.fromEntries(Object.keys(LANGS).map(l => [l, load(l)]));
 const NOT_FOUND = ['This page escaped', 'We searched every room and couldn’t find it.', 'Back to the start'];
 
+// Visits (in millions) and the month: page.js keeps them current with the numbers from Roblox.
+const live = s => esc(s).replace(/104|1[.,]04|1억 400만|1億400万/, n => `<span class="mv" data-f="${n}">${n}</span>`);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ext = (href, label, cls = '') => `<a href="${href}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}><span>${esc(label)}</span></a>`;
 
@@ -179,12 +181,11 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 /* The model viewer borrows Blender's own greys: it is a tool window, not part of the palette. */
 .under{margin-top:14px;font-size:20px;line-height:1.5}
 .viewer{position:relative;margin-top:32px;background:#3f3f3f;color:#e8e8e8}.stage{position:relative;height:clamp(340px,56vw,600px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}.stage:focus-visible{outline-color:#fff;outline-offset:-4px}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:72px 12px;pointer-events:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}.stage.is3d canvas{opacity:1}.stage.is3d img{visibility:hidden}.stage:not(.is3d)~.axes,.viewer.flat .views,.viewer.flat .zoom{display:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:112px 12px 64px;pointer-events:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}.stage.is3d canvas{opacity:1}.stage.is3d img{visibility:hidden}.stage:not(.is3d)~.axes,.viewer.flat .views,.viewer.flat .zoom,.viewer.photo .views,.viewer.photo .zoom{display:none}.viewer.photo .stage{cursor:default}
 .viewer button{font:inherit;font-size:14px;min-height:44px;min-width:44px;padding:0 14px;border:0;background:#282828;color:#e8e8e8;cursor:pointer}.viewer button:hover{background:#4a4a4a}.viewer button[aria-pressed=true]{background:#4772b3;color:#fff}.viewer button:focus-visible{outline-color:#fff;outline-offset:-4px}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(12px,2vw,24px)}.shots figure{margin:0;background:#3f3f3f;color:#e8e8e8}.shots img{width:100%;aspect-ratio:4/3;object-fit:contain}.shots figcaption{padding:0 14px 12px;font-size:14px}
-.pick,.views{position:absolute;display:flex;gap:1px}.pick{top:12px;inset-inline-start:12px}.views{bottom:12px;inset-inline-start:12px}
-.axes{direction:ltr;position:absolute;top:64px;width:88px;pointer-events:none}.axes text{font-size:11px;font-weight:800;fill:#111}
-.axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}.viewer .info{position:absolute;top:22px;inset-inline-end:16px;font-size:14px;pointer-events:none}
+.pick,.views{position:absolute;display:flex;gap:1px}.pick{top:12px;inset-inline:12px;flex-wrap:wrap}.views{bottom:12px;inset-inline-start:12px}
+.axes{direction:ltr;position:absolute;top:112px;width:88px;pointer-events:none}.axes text{font-size:11px;font-weight:800;fill:#111}
+.axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}
 .brands .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,88px);align-items:end}.brands .top p{font-size:20px;line-height:1.5}
 .brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px)}
 .brands li{border-top:2px solid #4a5bb5;padding-top:18px}.brands li p{margin-top:8px;color:#d9dff5}
@@ -214,23 +215,26 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .faq h3+p{margin:6px 0 28px}.faq div p:last-child{margin-bottom:0}.faq p a{color:var(--blue)}
 
 .contact .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);align-items:center}
-.contact p{margin:16px 0 28px;font-size:20px;line-height:1.5}.contact .pet{width:min(100%,340px);margin-inline:auto}
+.contact p{margin:16px 0 28px;font-size:20px;line-height:1.5}.contact .pet{width:min(100%,340px);margin-inline:auto}.side .btns{justify-content:center;margin-top:28px}
+.write{display:grid;gap:16px;max-width:640px}.write label{display:grid;gap:6px;font-size:14px;font-weight:800}.write input,.write textarea{font:inherit;font-size:17px;font-weight:500;width:100%;min-height:52px;padding:12px 14px;border:2px solid #fff;border-radius:0;background:#fff;color:var(--ink)}.write textarea{resize:vertical;min-height:150px}.write :is(input,textarea):focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.write .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.write button{border:0;font-family:inherit;font-size:inherit;cursor:pointer}.write button:disabled{opacity:.6;cursor:default}.contact .write p{margin:0;font-size:14px}.contact .write .said{font-size:17px;font-weight:800;color:var(--cyan)}
 footer{background:var(--navy);color:#fff;padding:0 max(5vw,20px) 36px;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;border-top:1px solid #35459b;padding-top:32px}footer svg{width:84px;fill:#fff}
 footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;align-items:center;min-height:44px;font-weight:800}footer p{flex:1 1 100%;color:#d9dff5}
 
 @media(max-width:1000px){.brands ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){header .w{gap:8px}header nav a,.langs summary{padding:0 7px;font-size:13px}.langs .long{display:none}.langs .short{display:block}}
 @media(max-width:900px){
- header .w{gap:4px}header nav a,.langs summary{padding:0 9px}.langs .long{display:none}.langs .short{display:block}header nav a:nth-child(n+3){display:none}
+ header .w{gap:4px}header nav a,.langs summary{padding:0 9px}.langs .long{display:none}.langs .short{display:block}header nav a:not(:first-child,:last-child){display:none}
  .hero .w,.live,.lead-game,.award .w,.faq .w,.brands .top,.contact .w{grid-template-columns:minmax(0,1fr)}
  .hero .w{min-height:0}.hero p,.contact p,.team .intro,.under,.brands .top p,.live p{font-size:17px}.logo{width:190px}.hero h1{margin-top:24px}.zoo{max-width:480px}
  .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .pet{width:min(66vw,280px)}
 }
 @media(max-width:640px){
  body{font-size:16px}.grid,.duo,.brands ul{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
- .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 auto;padding:0 8px}.viewer .info{top:auto;inset-inline-end:auto;inset-inline-start:14px;bottom:58px}.axes{top:auto;right:auto;left:4px;bottom:88px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(110vw,440px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
+ .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 30%;padding:0 6px}.axes{top:auto;right:auto;left:4px;bottom:58px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(88vw,380px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
 }
-@media(max-width:350px){header nav a,.langs summary{padding:0 6px}}
+@media(max-width:350px){.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live .count i,.now::before{animation:none}}
 `;
 
@@ -300,7 +304,6 @@ function page(lang) {
     return `<div class="show cut" role="group" aria-label="${esc(g.name)}"><div class="track" tabindex="0">${all.join('')}</div><button class="prev" type="button" aria-label="${esc(t.prev)}">${arrow('M15 5l-7 7 7 7')}</button><button class="next" type="button" aria-label="${esc(t.next)}">${arrow('M9 5l7 7-7 7')}</button><div class="dots" aria-hidden="true">${all.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div></div>`;
   };
   const pet = (m, yaw, lazy) => `<span class="pet ${m}" data-m="${m}" data-yaw="${yaw}"><img src="${A}/${m}-still.webp" width="640" height="640"${lazy ? ' loading="lazy"' : ''} alt=""></span>`;
-  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(t.wH)}`;
   const now = g => `<p class="now" data-game="${g.id}" data-text="${esc(t.now)}" hidden></p>`;
   return `${head(t, lang, A)}
 <body>
@@ -317,15 +320,15 @@ function page(lang) {
 <section class="hero navy"><div class="w">
 <div><div class="logo">${mark('mark')}${word}</div>
 <h1>${esc(t.h1)}</h1>
-<p>${esc(t.lead)}</p>
+<p>${live(t.lead)}</p>
 <div class="btns"><a class="btn" href="#games">${esc(t.play)}</a><a class="btn two" href="#brands">${esc(t.nav5)}</a></div></div>
 <div class="zoo" aria-hidden="true">${pet('duck', -.5)}${pet('raccoon', .55)}${pet('mouse', -.35)}</div>
 </div></section>
 
 <section class="band stats"><div class="w">
 <div class="live" data-updated="${esc(t.upd)}" hidden><div><p class="count"><i></i><b></b></p><p>${esc(t.live)}</p></div><figure><svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg><figcaption><span>${esc(t.day)}</span><span class="upd"></span></figcaption></figure></div>
-<dl>${t.stats.map(([n, l]) => `<div><dt>${esc(l)}</dt><dd translate="no"><bdi dir="ltr">${esc(n)}</bdi></dd></div>`).join('')}</dl>
-<p class="note">${esc(t.snote)}</p>
+<dl>${t.stats.map(([n, l]) => `<div><dt>${esc(l)}</dt><dd translate="no"><bdi dir="ltr">${live(n)}</bdi></dd></div>`).join('')}</dl>
+<p class="note month" data-was="${STORY.at(-1)}">${esc(t.snote)}</p>
 </div></section>
 
 <section class="band games" id="games"><div class="w">
@@ -344,19 +347,17 @@ ${show(duck)}
 <h2>Portfolio</h2><p class="under">${esc(t.pfP)}</p>
 <div class="viewer">
 <div class="stage" tabindex="0" role="img" aria-label="${esc(t.pfP)}"><img src="${A}/duck-still.webp" width="640" height="640" loading="lazy" alt=""></div>
-<div class="pick">${[['duck', t.mD, -.6, .22], ['raccoon', t.mR, .6, .25], ['mouse', t.mM, -.4, .18], ['pie', t.mP, .5, .72], ['woodsword', t.mW, .45, .12], ['sword', t.mS, .45, .12]].map(([m, n, y, x], i) => `<button type="button" data-m="${m}" data-yaw="${y}" data-tilt="${x}" aria-pressed="${!i}">${esc(n)}</button>`).join('')}</div>
+<div class="pick">${[['duck', t.mD, -.6, .22], ['raccoon', t.mR, .6, .25], ['mouse', t.mM, -.4, .18], ['pie', t.mP, .5, .72], ['woodsword', t.mW, .45, .12], ['sword', t.mS, .45, .12]].map(([m, n, y, x], i) => `<button type="button" data-m="${m}" data-yaw="${y}" data-tilt="${x}" aria-pressed="${!i}">${esc(n)}</button>`).join('')}${[['chest', t.mC], ['rifle', t.mF], ['knife', t.mK]].map(([m, n]) => `<button type="button" data-m="${m}" data-photo aria-pressed="false">${esc(n)}</button>`).join('')}</div>
 <div class="views">${[['color', t.vC], ['clay', t.vL], ['wire', t.vW]].map(([v, n], i) => `<button type="button" data-view="${v}" aria-pressed="${!i}">${esc(n)}</button>`).join('')}</div>
 <svg class="axes" viewBox="-38 -38 76 76" aria-hidden="true">${[['X', '#ff3352'], ['Y', '#8bdc00'], ['Z', '#2890ff']].map(([n, c]) => `<g><path stroke="${c}" stroke-width="2.5"/><g><circle r="8.5" fill="${c}"/><text y="3.8" text-anchor="middle">${n}</text></g></g>`).join('')}</svg>
 <div class="zoom"><button type="button" class="in" aria-label="${esc(t.zi)}">+</button><button type="button" class="out" aria-label="${esc(t.zo)}">−</button></div>
-<p class="info" hidden><bdi class="tris"></bdi> ${esc(t.tri)}</p>
 </div>
-<div class="shots">${[['chest', t.mC, 364, 273], ['rifle', t.mF, 1064, 798], ['knife', t.mK, 464, 348]].map(([f, n, w, h]) => `<figure><img src="${A}/model-${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(n)}"><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>
 </div></section>
 
 <section class="band navy brands" id="brands"><div class="w">
 <div class="top"><h2>${esc(t.wH)}</h2><p>${esc(t.wP)}</p></div>
 <ul>${[1, 2, 3, 4].map(i => `<li><h3>${esc(t[`w${i}t`])}</h3><p>${esc(t[`w${i}`])}</p></li>`).join('')}</ul>
-<div class="btns"><a class="btn" href="${esc(mail)}">${esc(t.wB)}</a><a class="btn two" href="#games">${esc(t.gamesH)}</a></div>
+<div class="btns"><a class="btn" href="#contact">${esc(t.wB)}</a><a class="btn two" href="#games">${esc(t.gamesH)}</a></div>
 </div></section>
 
 <section class="band award"><div class="w">
@@ -371,7 +372,7 @@ ${show(duck)}
 
 <section class="band story" id="story"><div class="w">
 <h2>${esc(t.storyH)}</h2>
-<ol>${t.story.map(([d, s], i) => `<li style="--n:${i}"><b>${esc(d)}</b>${esc(s)}</li>`).join('')}</ol>
+<ol>${t.story.map(([d, s], i) => `<li style="--n:${i}"><b${i ? '' : ` class="month" data-was="${STORY.at(-1)}"`}>${esc(d)}</b>${i ? esc(s) : live(s)}</li>`).join('')}</ol>
 </div></section>
 
 <section class="band soft faq" id="faq"><div class="w">
@@ -381,8 +382,15 @@ ${show(duck)}
 
 <section class="band navy contact" id="contact"><div class="w">
 <div><h2>${esc(t.conH)}</h2><p>${esc(t.conP)}</p>
-<div class="btns"><a class="btn" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>${ext(LINKS.discord, 'Discord', 'btn two')}${ext(LINKS.community, t.join, 'btn two')}</div></div>
-<div aria-hidden="true">${pet('mouse', -.45, 1)}</div>
+<form class="write" action="mailto:${EMAIL}" method="post" enctype="text/plain" data-ok="${esc(t.fOK)}" data-no="${esc(t.fNo)}" data-mail="${EMAIL}">
+<label>${esc(t.fE)}<input type="email" name="email" required maxlength="200" autocomplete="email" dir="ltr"></label>
+<label>${esc(t.fT)}<input type="text" name="title" required maxlength="150"></label>
+<label>${esc(t.fD)}<textarea name="text" required maxlength="5000" rows="6"></textarea></label>
+<label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+<div class="btns"><button class="btn" type="submit">${esc(t.fS)}</button><a class="btn two" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></div>
+<p class="small">${esc(t.fW)}</p><p class="said" role="status" hidden></p>
+</form></div>
+<div class="side"><div aria-hidden="true">${pet('mouse', -.45, 1)}</div><div class="btns">${ext(LINKS.discord, 'Discord', 'btn two')}${ext(LINKS.community, t.join, 'btn two')}</div></div>
 </div></section>
 </main>
 <footer><div class="w">

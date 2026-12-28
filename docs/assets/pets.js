@@ -11,7 +11,7 @@
   var VS = 'attribute vec4 p;attribute vec4 n;attribute vec2 t;uniform vec4 r;uniform vec4 o;uniform float k;varying vec3 N;varying vec2 T;varying float H;' +
     'vec3 turn(vec3 v){v=vec3(r.x*v.x+r.y*v.z,v.y,r.x*v.z-r.y*v.x);return vec3(v.x,r.z*v.y-r.w*v.z,r.w*v.y+r.z*v.z);}' +
     'void main(){vec3 q=turn(o.w>0.?vec3(p.x*3.,-o.w,p.z*3.):vec3(p.x,p.y*o.y,p.z));N=turn(n.xyz);T=t;H=p.y;float d=5.6-q.z;gl_Position=vec4(q.x*4.95*o.z*k,(q.y+o.x)*4.95*o.z,(d-5.6)*1.6,d);}';
-  var FS = 'precision mediump float;uniform sampler2D s;uniform vec4 f;varying vec3 N;varying vec2 T;varying float H;void main(){if(f.a>1.5){gl_FragColor=vec4(f.rgb,1.);return;}vec3 n=normalize(N);if(n.z<-.05)n=-n;vec3 c=f.a>.5?f.rgb:texture2D(s,T).rgb;' +
+  var FS = 'precision highp float;uniform sampler2D s;uniform vec4 f;varying vec3 N;varying vec2 T;varying float H;void main(){if(f.a>1.5){gl_FragColor=vec4(f.rgb,1.);return;}vec3 n=normalize(N);if(n.z<-.05)n=-n;vec3 c=f.a>.5?f.rgb:texture2D(s,T).rgb;' +
     'float k=max(dot(n,vec3(-.42,.62,.66)),0.);float a=mix(.5,.78,n.y*.5+.5);float rim=pow(1.-max(n.z,0.),3.);vec3 l=vec3(a)+vec3(.62,.6,.55)*k;' +
     'float g=pow(max(dot(n,normalize(vec3(-.42,.62,1.66))),0.),28.)*.16;gl_FragColor=vec4(c*l+vec3(.2,.32,.6)*rim*.45+g,1.);}';
 
@@ -95,15 +95,15 @@
   // The portfolio: one model at a time, turned, zoomed and shaded like in Blender.
   // It draws only when something changes, and on slow devices it waits for a tap.
   function viewer(box) {
-    var stage = box.querySelector('.stage'), pic = stage.querySelector('img'), info = box.querySelector('.tris'), axes = [].slice.call(box.querySelectorAll('.axes > g')), gl, u, c, grid, meshes = {};
-    var tabs = [].slice.call(box.querySelectorAll('[data-m]')), modes = [].slice.call(box.querySelectorAll('[data-view]')), name = '', mode = 'color', cur = null, yaw = .6, tilt = .35, zoom = 1, frame = 0, spin = 0, touches = {}, gap = 0;
+    var stage = box.querySelector('.stage'), pic = stage.querySelector('img'), axes = [].slice.call(box.querySelectorAll('.axes > g')), gl, u, c, grid, meshes = {};
+    var tabs = [].slice.call(box.querySelectorAll('[data-m]')), modes = [].slice.call(box.querySelectorAll('[data-view]')), name = '', mode = 'color', photo = false, cur = null, yaw = .6, tilt = .35, zoom = 1, frame = 0, spin = 0, touches = {}, gap = 0;
     function draw() {
       frame = 0; if (!cur || !gl) return;
       var w = Math.round(stage.clientWidth * sharp), h = Math.round(stage.clientHeight * sharp); if (!w) return;
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
       if (spin && !touches.n) { yaw += spin; spin *= .93; if (Math.abs(spin) < .001) spin = 0; }
       // Fit the model in the shorter side, also when the picture is taller than wide.
-      var fit = zoom * .86 * Math.min(1, w / h); gl.viewport(0, 0, w, h); gl.uniform1f(u.k, h / w);
+      var fit = zoom * .78 * Math.min(1, w / h); gl.viewport(0, 0, w, h); gl.uniform1f(u.k, h / w);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform4f(u.r, Math.cos(yaw), Math.sin(yaw), Math.cos(tilt), Math.sin(tilt));
       use(gl, grid); gl.uniform4f(u.o, 0, 1, fit, cur.floor + .004); gl.uniform4f(u.f, .32, .32, .32, 2); gl.drawElements(gl.LINES, grid.n, gl.UNSIGNED_SHORT, 0);
@@ -131,11 +131,14 @@
       stage.appendChild(c); return true;
     }
     function show(tab) {
-      name = tab.dataset.m; tabs.forEach(function (b) { b.setAttribute('aria-pressed', b === tab); }); pic.src = base + name + '-still.webp'; pic.alt = tab.textContent;
+      name = tab.dataset.m; tabs.forEach(function (b) { b.setAttribute('aria-pressed', b === tab); }); pic.alt = tab.textContent;
+      // Models we have no 3D file for are shown as a picture in the same frame.
+      photo = 'photo' in tab.dataset; box.classList.toggle('photo', photo); pic.src = base + (photo ? 'model-' + name + '.webp' : name + '-still.webp');
+      if (photo) { cur = null; stage.classList.remove('is3d'); return; }
       var want = name; if (!begin()) { box.classList.add('flat'); return; } if (!meshes[want]) stage.classList.remove('is3d');
-      load(want).then(function (d) { if (want !== name) return; cur = meshes[want] || (meshes[want] = mesh(gl, d, want)); yaw = +tab.dataset.yaw; tilt = +tab.dataset.tilt; zoom = 1; spin = 0; info.textContent = new Intl.NumberFormat(document.documentElement.lang + '-u-nu-latn', { useGrouping: 'always' }).format(cur.n / 3); info.parentNode.hidden = false; paint(); }).catch(function () { delete cache[want]; });
+      load(want).then(function (d) { if (want !== name) return; cur = meshes[want] || (meshes[want] = mesh(gl, d, want)); yaw = +tab.dataset.yaw; tilt = +tab.dataset.tilt; zoom = 1; spin = 0; paint(); }).catch(function () { delete cache[want]; });
     }
-    function size(f) { if (!cur) return show(tabs.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; })[0]); zoom = Math.min(3, Math.max(.5, zoom * f)); paint(); }
+    function size(f) { if (photo) return; if (!cur) return show(tabs.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; })[0]); zoom = Math.min(2.5, Math.max(.6, zoom * f)); paint(); }
     tabs.forEach(function (b) { b.onclick = function () { show(b); }; });
     modes.forEach(function (b) { b.onclick = function () { mode = b.dataset.view; modes.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); if (cur) paint(); else size(1); }; });
     box.querySelector('.in').onclick = function () { size(1.25); }; box.querySelector('.out').onclick = function () { size(.8); };

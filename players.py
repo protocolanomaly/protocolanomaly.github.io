@@ -12,8 +12,9 @@ try: history = get(f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_R
 except urllib.error.HTTPError as e:
     if e.code != 404: raise  # Never lose the history because of a hiccup.
     history = []
-live = {g['id']: g['playing'] for g in get('https://games.roblox.com/v1/games?universeIds=' + ','.join(map(str, GAMES.values())))['data']}
+data = get('https://games.roblox.com/v1/games?universeIds=' + ','.join(map(str, GAMES.values())))['data']
+live = {g['id']: g['playing'] for g in data}
 now, games = int(time.time()), {k: live[v] for k, v in GAMES.items()}
 history = [p for p in history if p[0] > now - 7 * 86400] + [[now, sum(games.values())]]
-json.dump({'time': now, 'total': sum(games.values()), 'games': games, 'history': history}, open('players.json', 'w'), separators=(',', ':'))
+json.dump({'time': now, 'total': sum(games.values()), 'games': games, 'visits': sum(g['visits'] for g in data), 'history': history}, open('players.json', 'w'), separators=(',', ':'))
 print(games)

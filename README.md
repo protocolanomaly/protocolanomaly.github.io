@@ -19,12 +19,14 @@ The domain is registered at Cloudflare. DNS: `CNAME @` and `CNAME www`, both to 
 2. Submit `sitemap.xml` there and request indexing for `/`, `/it/` and `/de/`.
 3. Link the site from both LinkedIn profiles, TikTok, Instagram and Discord.
 
-## Live player count and slideshows
+## Cloudflare service (`worker/`)
 
-- `.github/workflows/players.yml` runs `players.py` on a schedule. It asks Roblox how many people are playing and saves the number and the last 7 days to `players.json` on the `data` branch (one commit, replaced each time).
-- `page.js` shows the total, the 24-hour chart and the number for each game. If the data is over 90 minutes old, it shows nothing. Games with fewer than 5 players show no number.
-- A new game goes in both `GAMES` in `players.py` and the game list in `build.mjs`, with the same id.
-- GitHub pauses scheduled runs after 60 days without changes to the repository. Turn it back on under Actions > Players online.
+`api.protocolanomaly.com` reads players and visits from Roblox every 10 minutes, and sends the contact form to protocolanomaly@gmail.com without storing it. Publish it with `npx wrangler deploy` inside `worker/`. Email Routing must be on for the domain and the inbox confirmed once.
+
+- `page.js` shows the players, the 24-hour chart, the total visits and the current month in the story. If the player data is over 90 minutes old, those numbers are hidden.
+- If the service does not answer, the page uses `players.json` from the `data` branch, written by `.github/workflows/players.yml` and `players.py`, and the form opens the visitor's mail app.
+- A new game goes in `GAMES` in `worker/worker.js`, `players.py` and `build.mjs`, with the same id.
+- A new milestone in the story: add its month to `STORY` in `build.mjs` and its text to every language file. The last point is always the current month.
 - Slideshow images and the video are listed per game in `build.mjs` (`slides`, `video`, `poster`), with files in `docs/assets`.
 
 ## 3D models and portfolio

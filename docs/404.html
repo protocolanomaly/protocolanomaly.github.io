@@ -97,12 +97,11 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 /* The model viewer borrows Blender's own greys: it is a tool window, not part of the palette. */
 .under{margin-top:14px;font-size:20px;line-height:1.5}
 .viewer{position:relative;margin-top:32px;background:#3f3f3f;color:#e8e8e8}.stage{position:relative;height:clamp(340px,56vw,600px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}.stage:focus-visible{outline-color:#fff;outline-offset:-4px}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:72px 12px;pointer-events:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}.stage.is3d canvas{opacity:1}.stage.is3d img{visibility:hidden}.stage:not(.is3d)~.axes,.viewer.flat .views,.viewer.flat .zoom{display:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:112px 12px 64px;pointer-events:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}.stage.is3d canvas{opacity:1}.stage.is3d img{visibility:hidden}.stage:not(.is3d)~.axes,.viewer.flat .views,.viewer.flat .zoom,.viewer.photo .views,.viewer.photo .zoom{display:none}.viewer.photo .stage{cursor:default}
 .viewer button{font:inherit;font-size:14px;min-height:44px;min-width:44px;padding:0 14px;border:0;background:#282828;color:#e8e8e8;cursor:pointer}.viewer button:hover{background:#4a4a4a}.viewer button[aria-pressed=true]{background:#4772b3;color:#fff}.viewer button:focus-visible{outline-color:#fff;outline-offset:-4px}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(12px,2vw,24px)}.shots figure{margin:0;background:#3f3f3f;color:#e8e8e8}.shots img{width:100%;aspect-ratio:4/3;object-fit:contain}.shots figcaption{padding:0 14px 12px;font-size:14px}
-.pick,.views{position:absolute;display:flex;gap:1px}.pick{top:12px;inset-inline-start:12px}.views{bottom:12px;inset-inline-start:12px}
-.axes{direction:ltr;position:absolute;top:64px;width:88px;pointer-events:none}.axes text{font-size:11px;font-weight:800;fill:#111}
-.axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}.viewer .info{position:absolute;top:22px;inset-inline-end:16px;font-size:14px;pointer-events:none}
+.pick,.views{position:absolute;display:flex;gap:1px}.pick{top:12px;inset-inline:12px;flex-wrap:wrap}.views{bottom:12px;inset-inline-start:12px}
+.axes{direction:ltr;position:absolute;top:112px;width:88px;pointer-events:none}.axes text{font-size:11px;font-weight:800;fill:#111}
+.axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}
 .brands .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,88px);align-items:end}.brands .top p{font-size:20px;line-height:1.5}
 .brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px)}
 .brands li{border-top:2px solid #4a5bb5;padding-top:18px}.brands li p{margin-top:8px;color:#d9dff5}
@@ -132,23 +131,26 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .faq h3+p{margin:6px 0 28px}.faq div p:last-child{margin-bottom:0}.faq p a{color:var(--blue)}
 
 .contact .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);align-items:center}
-.contact p{margin:16px 0 28px;font-size:20px;line-height:1.5}.contact .pet{width:min(100%,340px);margin-inline:auto}
+.contact p{margin:16px 0 28px;font-size:20px;line-height:1.5}.contact .pet{width:min(100%,340px);margin-inline:auto}.side .btns{justify-content:center;margin-top:28px}
+.write{display:grid;gap:16px;max-width:640px}.write label{display:grid;gap:6px;font-size:14px;font-weight:800}.write input,.write textarea{font:inherit;font-size:17px;font-weight:500;width:100%;min-height:52px;padding:12px 14px;border:2px solid #fff;border-radius:0;background:#fff;color:var(--ink)}.write textarea{resize:vertical;min-height:150px}.write :is(input,textarea):focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.write .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.write button{border:0;font-family:inherit;font-size:inherit;cursor:pointer}.write button:disabled{opacity:.6;cursor:default}.contact .write p{margin:0;font-size:14px}.contact .write .said{font-size:17px;font-weight:800;color:var(--cyan)}
 footer{background:var(--navy);color:#fff;padding:0 max(5vw,20px) 36px;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;border-top:1px solid #35459b;padding-top:32px}footer svg{width:84px;fill:#fff}
 footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;align-items:center;min-height:44px;font-weight:800}footer p{flex:1 1 100%;color:#d9dff5}
 
 @media(max-width:1000px){.brands ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){header .w{gap:8px}header nav a,.langs summary{padding:0 7px;font-size:13px}.langs .long{display:none}.langs .short{display:block}}
 @media(max-width:900px){
- header .w{gap:4px}header nav a,.langs summary{padding:0 9px}.langs .long{display:none}.langs .short{display:block}header nav a:nth-child(n+3){display:none}
+ header .w{gap:4px}header nav a,.langs summary{padding:0 9px}.langs .long{display:none}.langs .short{display:block}header nav a:not(:first-child,:last-child){display:none}
  .hero .w,.live,.lead-game,.award .w,.faq .w,.brands .top,.contact .w{grid-template-columns:minmax(0,1fr)}
  .hero .w{min-height:0}.hero p,.contact p,.team .intro,.under,.brands .top p,.live p{font-size:17px}.logo{width:190px}.hero h1{margin-top:24px}.zoo{max-width:480px}
  .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .pet{width:min(66vw,280px)}
 }
 @media(max-width:640px){
  body{font-size:16px}.grid,.duo,.brands ul{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
- .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 auto;padding:0 8px}.viewer .info{top:auto;inset-inline-end:auto;inset-inline-start:14px;bottom:58px}.axes{top:auto;right:auto;left:4px;bottom:88px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(110vw,440px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
+ .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 30%;padding:0 6px}.axes{top:auto;right:auto;left:4px;bottom:58px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(88vw,380px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
 }
-@media(max-width:350px){header nav a,.langs summary{padding:0 6px}}
+@media(max-width:350px){.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live .count i,.now::before{animation:none}}</style>
 </head>
 <body><main class="hero navy" style="min-height:100svh"><div class="w"><div><h1>This page escaped</h1><p>We searched every room and couldn’t find it.</p><div class="btns"><a class="btn" href="https://protocolanomaly.com/">Back to the start</a></div></div><img src="https://protocolanomaly.com/assets/raccoon-still.webp" width="640" height="640" alt=""></div></main></body></html>
