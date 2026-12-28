@@ -218,8 +218,8 @@ function jsonLd(t, lang) {
   const person = (id, name, user, alt, job, photo, links) => ({ '@type': 'Person', '@id': `${SITE_URL}/#${id}`, name, alternateName: [user, ...alt], jobTitle: job, image: img(photo), worksFor: { '@id': org }, sameAs: links });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': org, name: 'Protocol: Anomaly', alternateName: ['Protocol Anomaly', 'PA'], url: `${SITE_URL}/`, email: EMAIL, logo: img('logo-512.png'), image: img('share.jpg'), description: t.desc, address: { '@type': 'PostalAddress', addressCountry: 'IT' }, founder: [{ '@id': `${SITE_URL}/#cookledeveioper` }, { '@id': `${SITE_URL}/#nexvon` }], sameAs: [LINKS.community, LINKS.discord, LINKS.youtube, LINKS.tiktok, LINKS.instagram] },
-    person('nexvon', 'Oliver Bozic', 'Nexvon', [], 'Roblox developer', 'oliver-bozic-nexvon.jpg', [LINKS.nexvon, LINKS.liOliver]),
-    person('cookledeveioper', 'Andrea Dibenedetto', 'CookleDeveIoper', ['CookleDeveloper', 'Cookie'], 'Roblox game designer, 3D modeller and builder', 'andrea-dibenedetto-cookledeveioper.jpg', [LINKS.cookie, LINKS.liAndrea]),
+    person('nexvon', 'Oliver B.', 'Nexvon', [], 'Roblox developer', 'nexvon-photo.jpg', [LINKS.nexvon, LINKS.liOliver]),
+    person('cookledeveioper', 'Andrea D.', 'CookleDeveIoper', ['CookleDeveloper', 'Cookie'], 'Roblox game designer, 3D modeller and builder', 'cookledeveioper-photo.jpg', [LINKS.cookie, LINKS.liAndrea]),
     { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: 'Protocol: Anomaly', inLanguage: Object.values(T).map(x => x.tag), publisher: { '@id': org } },
     ...GAMES.map(g => ({ '@type': 'VideoGame', name: g.name, url: gameUrl(g), image: img(`${g.id}.webp`), description: t.games[g.id], gamePlatform: 'Roblox', genre: 'Puzzle', inLanguage: t.tag, author: { '@id': org } })),
     { '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
@@ -321,7 +321,7 @@ ${mark('mark')}
 
 <section class="band team" id="team"><div class="w">
 <h2>${esc(t.teamH)}</h2><p class="intro">${esc(t.teamP)}</p>
-<div class="duo">${person(t.oliver, 'p1', 'nexvon', 'Oliver Bozic', 'Nexvon', 'oliver-bozic-nexvon.jpg', 'nexvon-avatar.webp', 274, 350, LINKS.liOliver, 'LinkedIn', LINKS.nexvon)}${person(t.andrea, 'p2', 'cookledeveioper', 'Andrea Dibenedetto', 'CookleDeveIoper', 'andrea-dibenedetto-cookledeveioper.jpg', 'cookledeveioper-roblox-avatar.webp', 355, 630, LINKS.liAndrea, 'LinkedIn', LINKS.cookie)}
+<div class="duo">${person(t.oliver, 'p1', 'nexvon', 'Oliver B.', 'Nexvon', 'nexvon-photo.jpg', 'nexvon-avatar.webp', 274, 350, LINKS.liOliver, 'LinkedIn', LINKS.nexvon)}${person(t.andrea, 'p2', 'cookledeveioper', 'Andrea D.', 'CookleDeveIoper', 'cookledeveioper-photo.jpg', 'cookledeveioper-roblox-avatar.webp', 355, 630, LINKS.liAndrea, 'LinkedIn', LINKS.cookie)}
 </div></div></section>
 
 <section class="band story" id="story"><div class="w">
@@ -353,7 +353,7 @@ ${mark('')}
 const write = (p, s) => { const f = join(OUT, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
 // Google Translate starts from the English page: keep names as they are.
 // The spaces around a name go inside the span, or Google drops them.
-const NAMES = / ?(?:Protocol: Anomaly|Abandoned: Escape Room|Anomaly: Escape Room|Mindlock: Escape Room|Detective Duck|Bring Back The Sun!|Robber Raccoon|CookleDeveIoper|CookleDeveloper|CookieDeveloper|Cookie\b|Nexvon|Oliver Bozic|Andrea Dibenedetto|Roblox Innovation Awards|Roblox Developers Conference|AboutBits|Konverto|Luau|Ucupaint|Blender) ?/g;
+const NAMES = / ?(?:Protocol: Anomaly|Abandoned: Escape Room|Anomaly: Escape Room|Mindlock: Escape Room|Detective Duck|Bring Back The Sun!|Robber Raccoon|CookleDeveIoper|CookleDeveloper|CookieDeveloper|Cookie\b|Nexvon|Oliver B\.|Andrea D\.|Roblox Innovation Awards|Roblox Developers Conference|AboutBits|Konverto|Luau|Ucupaint|Blender) ?/g;
 const keepNames = html => { const i = html.indexOf('<body>'); return html.slice(0, i) + html.slice(i).replace(/>([^<]+)</g, (_, text) => `>${text.replace(NAMES, '<span translate="no">$&</span>')}<`); };
 for (const l of Object.keys(LANGS)) write(`${l === 'en' ? '' : `${l}/`}index.html`, l === 'en' ? keepNames(page(l)) : page(l));
 const names = Object.fromEntries(Object.entries(LANGS).map(([l, o]) => [l, o.name]));
