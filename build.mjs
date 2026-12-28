@@ -91,7 +91,7 @@ const T = Object.fromEntries(Object.keys(LANGS).map(l => [l, load(l)]));
 const NOT_FOUND = ['This page escaped', 'We searched every room and couldn’t find it.', 'Back to the start'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const ext = (href, label, cls = '') => `<a href="${href}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}>${esc(label)}</a>`;
+const ext = (href, label, cls = '') => `<a href="${href}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}><span>${esc(label)}</span></a>`;
 
 // The PA mark, redrawn as a vector from the 2026 logo.
 const MARK_PATH = 'M53 197 185 51H590C692 51 776 128 782 236L884 51H1036L1379 681H1150L960 466 770 683H537L668 437C641 453 612 461 580 461H330V685H53ZM330 197V335H505C543 335 568 304 568 266 568 228 543 197 505 197ZM945 284 931 379H992L977 284A47 47 0 1 0 945 284Z';
@@ -352,7 +352,8 @@ ${mark('')}
 
 const write = (p, s) => { const f = join(OUT, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
 // Google Translate starts from the English page: keep names as they are.
-const NAMES = /Protocol: Anomaly|Abandoned: Escape Room|Anomaly: Escape Room|Mindlock: Escape Room|Detective Duck|Bring Back The Sun!|Robber Raccoon|CookleDeveIoper|CookleDeveloper|CookieDeveloper|Cookie\b|Nexvon|Oliver Bozic|Andrea Dibenedetto|Roblox Innovation Awards|Roblox Developers Conference|AboutBits|Konverto|Luau|Ucupaint|Blender/g;
+// The spaces around a name go inside the span, or Google drops them.
+const NAMES = / ?(?:Protocol: Anomaly|Abandoned: Escape Room|Anomaly: Escape Room|Mindlock: Escape Room|Detective Duck|Bring Back The Sun!|Robber Raccoon|CookleDeveIoper|CookleDeveloper|CookieDeveloper|Cookie\b|Nexvon|Oliver Bozic|Andrea Dibenedetto|Roblox Innovation Awards|Roblox Developers Conference|AboutBits|Konverto|Luau|Ucupaint|Blender) ?/g;
 const keepNames = html => { const i = html.indexOf('<body>'); return html.slice(0, i) + html.slice(i).replace(/>([^<]+)</g, (_, text) => `>${text.replace(NAMES, '<span translate="no">$&</span>')}<`); };
 for (const l of Object.keys(LANGS)) write(`${l === 'en' ? '' : `${l}/`}index.html`, l === 'en' ? keepNames(page(l)) : page(l));
 const names = Object.fromEntries(Object.entries(LANGS).map(([l, o]) => [l, o.name]));
