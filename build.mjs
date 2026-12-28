@@ -11,7 +11,7 @@ const UPDATED = '2026-12-28';
 
 const LINKS = {
   community: 'https://www.roblox.com/communities/35639298/Protocol-Anomaly',
-  nexvon: 'https://www.roblox.com/users/178294467/profile',
+  nexvon: 'https://www.roblox.com/users/717406944/profile',
   cookie: 'https://www.roblox.com/users/1646168982/profile',
   liOliver: 'https://www.linkedin.com/in/oliver-bozic-2227b7382/',
   liAndrea: 'https://www.linkedin.com/in/andrea-dibenedetto-421969400/',
@@ -55,9 +55,9 @@ const T = {
     awardLink: 'See the 2026 awards on Roblox',
     awardAlt: 'Detective Duck on the big screen in front of the audience at the Roblox Developers Conference 2026',
     teamH: 'Meet the duo',
-    teamP: 'Two people make everything here: one writes the code, one builds the worlds.',
-    oliver: { role: 'Scripting, UI and publishing', bio: 'Co-founder of Protocol: Anomaly. On Roblox Studio since 2021, covering game code, databases, interface design and project planning. Also worked in front-end development with React at AboutBits and Vue at Konverto, both in South Tyrol.', facts: [['Based in', 'South Tyrol, Italy'], ['Speaks', 'Italian, German, English'], ['Works with', 'Luau, Roblox Studio, UI design']] },
-    andrea: { role: '3D models, maps and worlds', bio: 'Co-founder of Protocol: Anomaly, known as Cookie. Building on Roblox since 2019, and maker of the 3D models and maps in our games. Also a mechatronics student with CAD experience in SolidWorks and Inventor.', facts: [['Based in', 'Italy'], ['Speaks', 'Italian, English'], ['Works with', 'Blender, Ucupaint, Roblox Studio']] },
+    teamP: 'We design and plan every game together. Then one of us writes the code and the other builds the world.',
+    oliver: { role: 'UI, scripting, game design and planning', bio: 'Co-founder of Protocol: Anomaly. On Roblox Studio since 2021, covering interface design, game code, game design and planning. Also worked in front-end development with React at AboutBits and Vue at Konverto, both in South Tyrol.', facts: [['Based in', 'South Tyrol, Italy'], ['Speaks', 'Italian, German, English'], ['Works with', 'Luau, Roblox Studio, UI design']] },
+    andrea: { role: 'Game design, planning, 3D modelling and building', bio: 'Co-founder of Protocol: Anomaly, known as Cookie. Building on Roblox since 2019, and maker of the 3D models and maps in our games, alongside game design and planning. Also a mechatronics student with CAD experience in SolidWorks and Inventor.', facts: [['Based in', 'Italy'], ['Speaks', 'Italian, English'], ['Works with', 'Blender, Ucupaint, Roblox Studio']] },
     photoAlt: (n, u) => `${n}, known on Roblox as ${u}, co-founder of Protocol: Anomaly`,
     avatarAlt: u => `Roblox avatar of ${u}`,
     rbx: 'Roblox profile',
@@ -66,8 +66,8 @@ const T = {
     faqH: 'Questions people ask',
     faq: [
       ['Who is Protocol: Anomaly?', 'Protocol: Anomaly is a two-person Roblox game studio and community from Italy, run by Nexvon (Oliver Bozic) and CookleDeveIoper (Andrea Dibenedetto).'],
-      ['Who is Nexvon?', 'Nexvon is Oliver Bozic, a Roblox developer from South Tyrol, Italy, who does the scripting, interface design and publishing for Protocol: Anomaly.'],
-      ['Who is CookleDeveIoper?', 'CookleDeveIoper, or Cookie, is Andrea Dibenedetto, the Roblox builder and 3D modeller at Protocol: Anomaly. The username is spelled with a capital i where you’d expect an L, so many people search for “CookleDeveloper” or “CookieDeveloper”.'],
+      ['Who is Nexvon?', 'Nexvon is Oliver Bozic, a Roblox developer from South Tyrol, Italy, who does UI, scripting, game design and planning at Protocol: Anomaly.'],
+      ['Who is CookleDeveIoper?', 'CookleDeveIoper, or Cookie, is Andrea Dibenedetto, who does game design, planning, 3D modelling and building at Protocol: Anomaly. The username is spelled with a capital i where you’d expect an L, so many people search for “CookleDeveloper” or “CookieDeveloper”.'],
       ['Who made Detective Duck?', 'We did. Protocol: Anomaly makes Detective Duck, along with Bring Back The Sun!, Robber Raccoon, Anomaly: Escape Room and Mindlock: Escape Room.'],
       ['How can I contact you?', 'For work and press, message either of us on LinkedIn. For game news and updates, join our Roblox community.'],
     ],
@@ -101,9 +101,9 @@ const T = {
     awardLink: 'Guarda i premi 2026 su Roblox',
     awardAlt: 'Detective Duck sul grande schermo davanti al pubblico della Roblox Developers Conference 2026',
     teamH: 'Conosci il duo',
-    teamP: 'Qui facciamo tutto in due: uno scrive il codice, l’altro costruisce i mondi.',
-    oliver: { role: 'Scripting, UI e pubblicazione', bio: 'Co-fondatore di Protocol: Anomaly. Su Roblox Studio dal 2021, tra codice di gioco, database, design delle interfacce e gestione dei progetti. Ha lavorato anche nel front-end con React in AboutBits e con Vue in Konverto, entrambe in Alto Adige.', facts: [['Dove', 'Alto Adige, Italia'], ['Lingue', 'Italiano, tedesco, inglese'], ['Strumenti', 'Luau, Roblox Studio, UI design']] },
-    andrea: { role: 'Modelli 3D, mappe e mondi', bio: 'Co-fondatore di Protocol: Anomaly, conosciuto come Cookie. Costruisce su Roblox dal 2019 e ha creato i modelli 3D e le mappe dei nostri giochi. Studia meccatronica e ha esperienza CAD con SolidWorks e Inventor.', facts: [['Dove', 'Italia'], ['Lingue', 'Italiano, inglese'], ['Strumenti', 'Blender, Ucupaint, Roblox Studio']] },
+    teamP: 'Progettiamo e pianifichiamo ogni gioco insieme. Poi uno scrive il codice e l’altro costruisce il mondo.',
+    oliver: { role: 'UI, scripting, game design e pianificazione', bio: 'Co-fondatore di Protocol: Anomaly. Su Roblox Studio dal 2021, tra interfacce, codice di gioco, game design e pianificazione. Ha lavorato anche nel front-end con React in AboutBits e con Vue in Konverto, entrambe in Alto Adige.', facts: [['Dove', 'Alto Adige, Italia'], ['Lingue', 'Italiano, tedesco, inglese'], ['Strumenti', 'Luau, Roblox Studio, UI design']] },
+    andrea: { role: 'Game design, pianificazione, modellazione 3D e building', bio: 'Co-fondatore di Protocol: Anomaly, conosciuto come Cookie. Costruisce su Roblox dal 2019 e ha creato i modelli 3D e le mappe dei nostri giochi, oltre a occuparsi di game design e pianificazione. Studia meccatronica e ha esperienza CAD con SolidWorks e Inventor.', facts: [['Dove', 'Italia'], ['Lingue', 'Italiano, inglese'], ['Strumenti', 'Blender, Ucupaint, Roblox Studio']] },
     photoAlt: (n, u) => `${n}, su Roblox ${u}, co-fondatore di Protocol: Anomaly`,
     avatarAlt: u => `Avatar Roblox di ${u}`,
     rbx: 'Profilo Roblox',
@@ -112,8 +112,8 @@ const T = {
     faqH: 'Domande frequenti',
     faq: [
       ['Chi è Protocol: Anomaly?', 'Protocol: Anomaly è uno studio di giochi Roblox e una community dall’Italia, gestito da due persone: Nexvon (Oliver Bozic) e CookleDeveIoper (Andrea Dibenedetto).'],
-      ['Chi è Nexvon?', 'Nexvon è Oliver Bozic, sviluppatore Roblox dell’Alto Adige. In Protocol: Anomaly si occupa di scripting, interfacce e pubblicazione.'],
-      ['Chi è CookleDeveIoper?', 'CookleDeveIoper, o Cookie, è Andrea Dibenedetto, builder e modellatore 3D di Protocol: Anomaly. Nel nome utente c’è una i maiuscola al posto di una L, quindi molti cercano “CookleDeveloper” o “CookieDeveloper”.'],
+      ['Chi è Nexvon?', 'Nexvon è Oliver Bozic, sviluppatore Roblox dell’Alto Adige. In Protocol: Anomaly si occupa di UI, scripting, game design e pianificazione.'],
+      ['Chi è CookleDeveIoper?', 'CookleDeveIoper, o Cookie, è Andrea Dibenedetto, che in Protocol: Anomaly si occupa di game design, pianificazione, modellazione 3D e building. Nel nome utente c’è una i maiuscola al posto di una L, quindi molti cercano “CookleDeveloper” o “CookieDeveloper”.'],
       ['Chi ha creato Detective Duck?', 'Noi. Protocol: Anomaly crea Detective Duck, Bring Back The Sun!, Robber Raccoon, Anomaly: Escape Room e Mindlock: Escape Room.'],
       ['Come posso contattarvi?', 'Per lavoro e stampa, scrivi a uno di noi su LinkedIn. Per novità e aggiornamenti sui giochi, unisciti alla nostra community Roblox.'],
     ],
@@ -195,7 +195,7 @@ header nav a:hover,.lang:hover{color:var(--cyan)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:44px}
 .pic{position:relative;padding:0 24% 0 0;background:linear-gradient(90deg,transparent 30%,var(--p) 30%)}
 .pic .face{width:100%;aspect-ratio:4/5;object-fit:cover}.pic .ava{position:absolute;right:2%;bottom:0;height:66%;width:auto}
-.p1{--p:var(--cyan)}.p2{--p:#c9b8ff}
+.p1{--p:var(--cyan)}.p1 .ava{height:60%;right:-4%}.p2{--p:#c9b8ff}
 .duo h3{font-size:clamp(23px,2.5vw,32px);margin-top:26px}.user{font-weight:800;color:var(--blue);margin-top:6px}.role{font-weight:800}
 .bio{margin-top:12px}.facts{margin:18px 0 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}.facts dt{font-weight:800}.facts dd{margin:0}
 
@@ -338,7 +338,7 @@ ${mark('mark')}
 
 <section class="band team" id="team"><div class="w">
 <h2>${esc(t.teamH)}</h2><p class="intro">${esc(t.teamP)}</p>
-<div class="duo">${person(t.oliver, 'p1', 'nexvon', 'Oliver Bozic', 'Nexvon', 'oliver-bozic-nexvon.jpg', 'nexvon-roblox-avatar.webp', 298, 490, LINKS.liOliver, 'LinkedIn', LINKS.nexvon)}${person(t.andrea, 'p2', 'cookledeveioper', 'Andrea Dibenedetto', 'CookleDeveIoper', 'andrea-dibenedetto-cookledeveioper.jpg', 'cookledeveioper-roblox-avatar.webp', 355, 630, LINKS.liAndrea, 'LinkedIn', LINKS.cookie)}
+<div class="duo">${person(t.oliver, 'p1', 'nexvon', 'Oliver Bozic', 'Nexvon', 'oliver-bozic-nexvon.jpg', 'nexvon-avatar.webp', 274, 350, LINKS.liOliver, 'LinkedIn', LINKS.nexvon)}${person(t.andrea, 'p2', 'cookledeveioper', 'Andrea Dibenedetto', 'CookleDeveIoper', 'andrea-dibenedetto-cookledeveioper.jpg', 'cookledeveioper-roblox-avatar.webp', 355, 630, LINKS.liAndrea, 'LinkedIn', LINKS.cookie)}
 </div></div></section>
 
 <section class="band story" id="story"><div class="w">
