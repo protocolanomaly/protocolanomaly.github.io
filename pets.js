@@ -149,7 +149,7 @@
     ['pointerup', 'pointercancel'].forEach(function (n) { stage.addEventListener(n, function (e) { if (!touches[e.pointerId]) return; delete touches[e.pointerId]; touches.n--; paint(); }); });
     stage.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, -.15], ArrowDown: [0, .15] }[e.key]; if (!k || !cur) return; e.preventDefault(); yaw += k[0]; tilt = Math.min(1.5, Math.max(-.5, tilt + k[1])); paint(); });
     addEventListener('resize', paint); if (!able) box.classList.add('flat');
-    if (able && !light) { var near = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { near.disconnect(); show(tabs[0]); } }, { rootMargin: '200px' }); near.observe(box); }
+    if (able && !light) { var near = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { near.disconnect(); if (!name) show(tabs[0]); } }, { rootMargin: '200px' }); near.observe(box); }
   }
   [].forEach.call(document.querySelectorAll('.viewer'), viewer);
   if (!pets.length || light || !able) return;
