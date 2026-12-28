@@ -1,8 +1,8 @@
 # Saves how many people are playing our games to players.json on the "data" branch.
-name: Player count
+name: Players online
 on:
   schedule:
-    - cron: '3-59/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
