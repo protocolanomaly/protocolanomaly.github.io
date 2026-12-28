@@ -24,8 +24,10 @@ const LINKS = {
 };
 
 const GAMES = [
-  { id: 'detective-duck', name: 'Detective Duck', place: 131572543049913, visits: 69.2 },
-  { id: 'bring-back-the-sun', name: 'Bring Back The Sun!', place: 112291455733279, visits: 10.5 },
+  { id: 'detective-duck', name: 'Detective Duck', place: 131572543049913, visits: 69.2,
+    slides: ['detective-duck-office.webp', 'detective-duck.webp', 'detective-duck-1.webp', 'detective-duck-2.webp', 'detective-duck-3.webp'] },
+  { id: 'bring-back-the-sun', name: 'Bring Back The Sun!', place: 112291455733279, visits: 10.5,
+    video: 'bring-back-the-sun.mp4', poster: 'bring-back-the-sun-video.webp', slides: ['bring-back-the-sun-sandwich.webp', 'bring-back-the-sun-mouse.webp'] },
   { id: 'anomaly-escape-room', name: 'Anomaly: Escape Room', place: 109973411277859, visits: 13.8 },
   { id: 'mindlock-escape-room', name: 'Mindlock: Escape Room', place: 93729973089151, visits: 10.8 },
   { id: 'robber-raccoon', name: 'Robber Raccoon', place: 133132600565998, visits: 0 },
@@ -156,14 +158,25 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .stats dd{margin:0;font:var(--dw) clamp(26px,3.1vw,44px)/1 var(--disp);color:var(--blue);white-space:nowrap}
 .note{font-size:14px;margin-top:24px}
 
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px clamp(32px,6vw,88px);align-items:center;margin-bottom:clamp(36px,5vw,60px)}.live[hidden],.now[hidden]{display:none}
+.live p{font-weight:700;font-size:19px;line-height:1.35}.live .count{display:flex;align-items:center;gap:16px;font:var(--dw) clamp(44px,6.4vw,88px)/1 var(--disp);color:var(--blue);margin-bottom:10px}.live .count b{font-weight:inherit}
+.live .count i,.now::before{content:"";flex:none;width:.24em;height:.24em;border-radius:50%;background:#12b85a;animation:pulse 2s infinite}
+.live figure{margin:0}.live:not(.chart) figure svg,.live:not(.chart) figcaption span:first-child{display:none}.live svg{width:100%;height:120px;overflow:visible}.live .area{fill:#4dfaff66}.live .line{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.live figcaption{display:flex;justify-content:space-between;gap:16px;font-size:14px;font-weight:600;margin-top:10px}
+.now{display:flex;align-items:center;gap:9px;font-weight:800}.now::before{width:10px;height:10px;background:#3ee86b}
+@keyframes pulse{50%{opacity:.35}}
+.show{position:relative;width:100%;background:var(--deep)}.track{direction:ltr;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 100%;width:100%;height:auto;align-self:flex-start;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start}.track:focus-visible{outline-offset:-4px}
+.show button{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border:0;padding:0;display:grid;place-items:center;background:var(--cream);color:var(--ink);cursor:pointer}.show button:hover{background:var(--cyan)}.show .prev{left:0}.show .next{right:0}.show button svg{width:24px;fill:none;stroke:currentColor;stroke-width:3}
+.dots{direction:ltr;position:absolute;top:14px;right:14px;display:flex;gap:7px;padding:7px;background:#0b1f8fb3;pointer-events:none}.dots i{width:9px;height:9px;background:#fffdf099}.dots .on{background:var(--cyan)}
 .games{background:var(--blue)}
 .lead-game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:36px}
 .lead-game img,.g img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .lead-game h3{font-size:clamp(28px,3.4vw,42px)}.g h3{font-size:clamp(21px,2.1vw,27px)}
 .vis{color:var(--cyan);font-weight:800;margin-top:8px}
-.lead-game p:not(.vis){margin:14px 0 24px}
+.lead-game p:not(.vis,.now){margin:14px 0 24px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,80px)}
-.g{display:flex;flex-direction:column;align-items:flex-start}.g h3{margin-top:20px}.g p:not(.vis){margin:10px 0 18px;max-width:36em}.g .btn{margin-top:auto}
+.g{display:flex;flex-direction:column;align-items:flex-start}.g h3{margin-top:20px}.g p:not(.vis,.now){margin:10px 0 18px;max-width:36em}.g .btn{margin-top:auto}
 
 .award{background:#05081f}
 .award .w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,6vw,88px);align-items:center}
@@ -201,7 +214,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
  .hero .rac{height:auto;width:min(66vw,400px)}.hero .mark{width:min(66vw,400px)}.word{font-size:min(5vw,30px);margin-top:16px}
  .hero .duck{height:min(64vw,430px)}.hero .mouse{height:min(50vw,330px)}
  .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.stats dd{font-size:min(6vw,44px)}
- .lead-game,.award .w,.faq .w{grid-template-columns:minmax(0,1fr)}
+ .live,.lead-game,.award .w,.faq .w{grid-template-columns:minmax(0,1fr)}
  .story ol{grid-template-columns:repeat(2,minmax(0,1fr))}
  .contact{padding-bottom:min(66vw,400px)}.contact .mouse{height:min(60vw,360px)}
 }
@@ -210,7 +223,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
  body{font-size:16px}.grid,.duo,.story ol{grid-template-columns:minmax(0,1fr)}
  .story ol{gap:24px}.hero .btns{width:100%}.btns .btn{flex:1 1 100%}.g .btn,.lead-game .btn{width:100%}:root{--c:20px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .rac,.conf i{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .rac,.conf i,.live .count i,.now::before{animation:none}}
 `;
 
 function jsonLd(t, lang) {
@@ -221,7 +234,7 @@ function jsonLd(t, lang) {
     person('nexvon', 'Oliver B.', 'Nexvon', [], 'Roblox developer', 'nexvon-photo.jpg', [LINKS.nexvon]),
     person('cookledeveioper', 'Andrea D.', 'CookleDeveIoper', ['CookleDeveloper', 'Cookie'], 'Roblox game designer, 3D modeller and builder', 'cookledeveioper-photo.jpg', [LINKS.cookie]),
     { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: 'Protocol: Anomaly', inLanguage: Object.values(T).map(x => x.tag), publisher: { '@id': org } },
-    ...GAMES.map(g => ({ '@type': 'VideoGame', name: g.name, url: gameUrl(g), image: img(`${g.id}.webp`), description: t.games[g.id], gamePlatform: 'Roblox', genre: 'Puzzle', inLanguage: t.tag, author: { '@id': org } })),
+    ...GAMES.map(g => ({ '@type': 'VideoGame', name: g.name, url: gameUrl(g), image: img(g.slides?.[0] || `${g.id}.webp`), description: t.games[g.id], gamePlatform: 'Roblox', genre: 'Puzzle', inLanguage: t.tag, author: { '@id': org } })),
     { '@type': 'FAQPage', mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ] }).replace(/</g, '\\u003c');
 }
@@ -233,6 +246,7 @@ function head(t, lang, A) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="${A}/lang.js"></script>
+<script src="${A}/page.js" defer></script>
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${SITE_URL}${t.path}">
@@ -273,6 +287,12 @@ function page(lang) {
 <dl class="facts">${p.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
 <div class="btns">${ext(li, liLabel, 'btn dark')}${ext(rbx, t.rbx, 'btn alt')}</div>
 </article>`;
+  const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const show = g => {
+    const all = [...(g.video ? [`<video src="${A}/${g.video}" poster="${A}/${g.poster}" width="1280" height="720" muted playsinline controls preload="none" aria-label="${esc(`${g.name}: ${t.trailer}`)}"></video>`] : []), ...g.slides.map((f, i) => `<img src="${A}/${f}" width="1600" height="900"${g.video || i ? ' loading="lazy"' : ''} alt="${esc(g.name)}">`)];
+    return `<div class="show cut" role="group" aria-label="${esc(g.name)}"><div class="track" tabindex="0">${all.join('')}</div><button class="prev" type="button" aria-label="${esc(t.prev)}">${arrow('M15 5l-7 7 7 7')}</button><button class="next" type="button" aria-label="${esc(t.next)}">${arrow('M9 5l7 7-7 7')}</button><div class="dots" aria-hidden="true">${all.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div></div>`;
+  };
+  const now = g => `<p class="now" data-game="${g.id}" data-text="${esc(t.now)}" hidden></p>`;
   return `${head(t, lang, A)}
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
@@ -298,6 +318,7 @@ ${mark('mark')}
 </section>
 
 <section class="band stats"><div class="w">
+<div class="live" data-updated="${esc(t.upd)}" hidden><div><p class="count"><i></i><b></b></p><p>${esc(t.live)}</p></div><figure><svg viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg><figcaption><span>${esc(t.day)}</span><span class="upd"></span></figcaption></figure></div>
 <dl>${t.stats.map(([n, l]) => `<div><dt>${esc(l)}</dt><dd translate="no"><bdi dir="ltr">${esc(n)}</bdi></dd></div>`).join('')}</dl>
 <p class="note">${esc(t.snote)}</p>
 </div></section>
@@ -305,12 +326,12 @@ ${mark('mark')}
 <section class="band games" id="games"><div class="w">
 <h2>${esc(t.gamesH)}</h2>
 <article class="lead-game">
-<img class="cut" src="${A}/${duck.id}.webp" srcset="${A}/${duck.id}-800.webp 800w, ${A}/${duck.id}.webp 1600w" sizes="(max-width:900px) 90vw, 760px" width="1600" height="900" alt="${duck.name}">
-<div><h3><bdi>${duck.name}</bdi></h3><p class="vis">${esc(vis(duck))}</p><p>${esc(t.games[duck.id])}</p>${ext(gameUrl(duck), t.playGame(duck.name), 'btn alt')}</div>
+${show(duck)}
+<div><h3><bdi>${duck.name}</bdi></h3><p class="vis">${esc(vis(duck))}</p>${now(duck)}<p>${esc(t.games[duck.id])}</p>${ext(gameUrl(duck), t.playGame(duck.name), 'btn alt')}</div>
 </article>
 <div class="grid">${rest.map(g => `
-<article class="g"><img class="cut" src="${A}/${g.id}.webp" width="1100" height="619" loading="lazy" alt="${esc(g.name)}">
-<h3><bdi>${esc(g.name)}</bdi></h3><p class="vis">${esc(vis(g))}</p><p>${esc(t.games[g.id])}</p>${ext(gameUrl(g), t.playGame(g.name), 'btn')}</article>`).join('')}
+<article class="g">${g.slides ? show(g) : `<img class="cut" src="${A}/${g.id}.webp" width="1100" height="619" loading="lazy" alt="${esc(g.name)}">`}
+<h3><bdi>${esc(g.name)}</bdi></h3><p class="vis">${esc(vis(g))}</p>${now(g)}<p>${esc(t.games[g.id])}</p>${ext(gameUrl(g), t.playGame(g.name), 'btn')}</article>`).join('')}
 </div>
 </div></section>
 
@@ -362,10 +383,11 @@ write('assets/lang.js', readFileSync(join(HERE, 'lang.js'), 'utf8').replace('__S
 {
   const t = T.en, [h, p, b] = NOT_FOUND;
   write('404.html', head({ ...t, title: `${h} | Protocol: Anomaly` }, 'en', `${SITE_URL}/assets`)
-    .replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, '').replace(/<script src=[^>]*><\/script>\n/, '').replace(/<script type="application\/ld\+json">.*?<\/script>\n/s, '<meta name="robots" content="noindex">\n')
+    .replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, '').replace(/<script src=[^>]*><\/script>\n/g, '').replace(/<script type="application\/ld\+json">.*?<\/script>\n/s, '<meta name="robots" content="noindex">\n')
     + `\n<body><main class="hero" style="min-height:100svh"><img class="duck" src="${SITE_URL}/assets/duck.webp" width="735" height="1158" alt=""><img class="mouse" src="${SITE_URL}/assets/mouse.webp" width="588" height="789" alt=""><img class="rac" src="${SITE_URL}/assets/raccoon.webp" width="1041" height="720" alt=""><h1 style="margin-top:48px">${esc(h)}</h1><p class="lead">${esc(p)}</p><div class="btns"><a class="btn alt" href="${SITE_URL}/">${esc(b)}</a></div></main></body></html>\n`);
 }
 write('assets/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#1432c8" d="M12 0H64V64H0V12Z"/><svg x="6" y="19" width="52" height="25" viewBox="53 51 1326 634"><path fill="#fffdf0" fill-rule="evenodd" d="${MARK_PATH}"/></svg></svg>`);
+write('assets/page.js', readFileSync(join(HERE, 'page.js'), 'utf8'));
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 const alts = [...Object.values(T).map(x => [x.tag, x.path]), ['x-default', '/']].map(([l, p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${p}"/>`).join('');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Object.values(T).map(x => x.path).map(p => `<url><loc>${SITE_URL}${p}</loc><lastmod>${UPDATED}</lastmod>${alts}</url>`).join('\n')}\n</urlset>\n`);
