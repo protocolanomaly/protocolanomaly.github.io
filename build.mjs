@@ -291,14 +291,14 @@ function page(lang) {
 <img class="mouse" src="${A}/mouse.webp" width="588" height="789" alt="">
 <img class="rac" src="${A}/raccoon.webp" width="1041" height="720" alt="">
 ${mark('mark')}
-<p class="word">PROTOCOL: ANOMALY</p>
+<p class="word" translate="no">PROTOCOL: ANOMALY</p>
 <h1>${esc(t.h1)}</h1>
 <p class="lead">${esc(t.lead)}</p>
 <div class="btns"><a class="btn alt" href="#games">${esc(t.play)}</a><a class="btn" href="#team">${esc(t.meet)}</a></div>
 </section>
 
 <section class="band stats"><div class="w">
-<dl>${t.stats.map(([n, l]) => `<div><dt>${esc(l)}</dt><dd><bdi dir="ltr">${esc(n)}</bdi></dd></div>`).join('')}</dl>
+<dl>${t.stats.map(([n, l]) => `<div><dt>${esc(l)}</dt><dd translate="no"><bdi dir="ltr">${esc(n)}</bdi></dd></div>`).join('')}</dl>
 <p class="note">${esc(t.snote)}</p>
 </div></section>
 
@@ -351,7 +351,10 @@ ${mark('')}
 }
 
 const write = (p, s) => { const f = join(OUT, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
-for (const l of Object.keys(LANGS)) write(`${l === 'en' ? '' : `${l}/`}index.html`, page(l));
+// Google Translate starts from the English page: keep names as they are.
+const NAMES = /Protocol: Anomaly|Abandoned: Escape Room|Anomaly: Escape Room|Mindlock: Escape Room|Detective Duck|Bring Back The Sun!|Robber Raccoon|CookleDeveIoper|CookleDeveloper|CookieDeveloper|Cookie\b|Nexvon|Oliver Bozic|Andrea Dibenedetto|Roblox Innovation Awards|Roblox Developers Conference|AboutBits|Konverto|Luau|Ucupaint|Blender/g;
+const keepNames = html => { const i = html.indexOf('<body>'); return html.slice(0, i) + html.slice(i).replace(/>([^<]+)</g, (_, text) => `>${text.replace(NAMES, '<span translate="no">$&</span>')}<`); };
+for (const l of Object.keys(LANGS)) write(`${l === 'en' ? '' : `${l}/`}index.html`, l === 'en' ? keepNames(page(l)) : page(l));
 const names = Object.fromEntries(Object.entries(LANGS).map(([l, o]) => [l, o.name]));
 write('assets/lang.js', readFileSync(join(HERE, 'lang.js'), 'utf8').replace('__SITE__', SITE_URL).replace('__OWN__', JSON.stringify(names)).replace('__MORE__', JSON.stringify(moreList)));
 // The 404 page is served from any depth, so it uses full addresses.
