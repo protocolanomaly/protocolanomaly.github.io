@@ -18,6 +18,7 @@ const LINKS = {
   liAndrea: 'https://www.linkedin.com/in/andrea-dibenedetto-421969400/',
   tiktok: 'https://www.tiktok.com/@protocol.anomaly',
   instagram: 'https://www.instagram.com/protocolanomaly/',
+  discord: 'https://discord.gg/x2XSNMv8nV',
   youtube: 'https://www.youtube.com/@ProtocolAnomaly',
   awards: 'https://about.roblox.com/newsroom/2026/09/2026-roblox-innovation-awards',
 };
@@ -217,7 +218,7 @@ function jsonLd(t, lang) {
   const org = `${SITE_URL}/#org`, img = f => `${SITE_URL}/assets/${f}`;
   const person = (id, name, user, alt, job, photo, links) => ({ '@type': 'Person', '@id': `${SITE_URL}/#${id}`, name, alternateName: [user, ...alt], jobTitle: job, image: img(photo), worksFor: { '@id': org }, sameAs: links });
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': org, name: 'Protocol: Anomaly', alternateName: ['Protocol Anomaly', 'PA'], url: `${SITE_URL}/`, email: EMAIL, logo: img('logo-512.png'), image: img('share.jpg'), description: t.desc, address: { '@type': 'PostalAddress', addressCountry: 'IT' }, founder: [{ '@id': `${SITE_URL}/#cookledeveioper` }, { '@id': `${SITE_URL}/#nexvon` }], sameAs: [LINKS.community, LINKS.youtube, LINKS.tiktok, LINKS.instagram] },
+    { '@type': 'Organization', '@id': org, name: 'Protocol: Anomaly', alternateName: ['Protocol Anomaly', 'PA'], url: `${SITE_URL}/`, email: EMAIL, logo: img('logo-512.png'), image: img('share.jpg'), description: t.desc, address: { '@type': 'PostalAddress', addressCountry: 'IT' }, founder: [{ '@id': `${SITE_URL}/#cookledeveioper` }, { '@id': `${SITE_URL}/#nexvon` }], sameAs: [LINKS.community, LINKS.discord, LINKS.youtube, LINKS.tiktok, LINKS.instagram] },
     person('nexvon', 'Oliver Bozic', 'Nexvon', [], 'Roblox developer', 'oliver-bozic-nexvon.jpg', [LINKS.nexvon, LINKS.liOliver]),
     person('cookledeveioper', 'Andrea Dibenedetto', 'CookleDeveIoper', ['CookleDeveloper', 'Cookie'], 'Roblox game designer, 3D modeller and builder', 'andrea-dibenedetto-cookledeveioper.jpg', [LINKS.cookie, LINKS.liAndrea]),
     { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: 'Protocol: Anomaly', inLanguage: Object.values(T).map(x => x.tag), publisher: { '@id': org } },
@@ -337,12 +338,12 @@ ${mark('mark')}
 <section class="band contact" id="contact">
 <img class="mouse" src="${A}/mouse.webp" width="588" height="789" loading="lazy" alt="">
 <div class="w"><div class="in"><h2>${esc(t.conH)}</h2><p>${esc(t.conP)}</p>
-<div class="btns"><a class="btn alt" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>${ext(LINKS.community, t.join, 'btn')}</div></div></div>
+<div class="btns"><a class="btn alt" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>${ext(LINKS.discord, 'Discord', 'btn')}${ext(LINKS.community, t.join, 'btn')}</div></div></div>
 </section>
 </main>
 <footer><div class="w">
 ${mark('')}
-<nav><a href="mailto:${EMAIL}">Email</a>${ext(LINKS.community, 'Roblox')}${ext(LINKS.youtube, 'YouTube')}${ext(LINKS.tiktok, 'TikTok')}${ext(LINKS.instagram, 'Instagram')}</nav>
+<nav><a href="mailto:${EMAIL}">Email</a>${ext(LINKS.discord, 'Discord')}${ext(LINKS.community, 'Roblox')}${ext(LINKS.youtube, 'YouTube')}${ext(LINKS.tiktok, 'TikTok')}${ext(LINKS.instagram, 'Instagram')}</nav>
 <p>${esc(t.legal)}</p>
 </div></footer>
 </body>
