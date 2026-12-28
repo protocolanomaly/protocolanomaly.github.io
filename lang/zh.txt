@@ -43,6 +43,7 @@ based = 所在地
 speaks = 语言
 works = 工具
 st = 意大利南蒂罗尔
+lom = 意大利伦巴第
 photo = {n}，Roblox 用户名 {u}，Protocol: Anomaly 联合创始人
 avatar = {u} 的 Roblox 虚拟形象
 rbx = Roblox 主页

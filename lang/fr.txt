@@ -43,6 +43,7 @@ based = Lieu
 speaks = Langues
 works = Outils
 st = Tyrol du Sud, Italie
+lom = Lombardie, Italie
 photo = {n}, connu sur Roblox sous le nom de {u}, cofondateur de Protocol: Anomaly
 avatar = Avatar Roblox de {u}
 rbx = Profil Roblox

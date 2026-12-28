@@ -43,6 +43,7 @@ based = Konum
 speaks = Diller
 works = Araçlar
 st = Güney Tirol, İtalya
+lom = Lombardiya, İtalya
 photo = {n}, Roblox’taki adıyla {u}, Protocol: Anomaly kurucu ortağı
 avatar = {u} Roblox avatarı
 rbx = Roblox profili

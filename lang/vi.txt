@@ -43,6 +43,7 @@ based = Nơi ở
 speaks = Ngôn ngữ
 works = Công cụ
 st = Nam Tyrol, Ý
+lom = Lombardia, Ý
 photo = {n}, tên trên Roblox là {u}, đồng sáng lập Protocol: Anomaly
 avatar = Avatar Roblox của {u}
 rbx = Hồ sơ Roblox

@@ -70,7 +70,6 @@ function load(l) {
   const num = n => new Intl.NumberFormat(loc).format(n);
   const wide = /^(ja|ko|zh)$/.test(l), sep = { ja: '、', zh: '、', ar: '، ' }[l] || ', ';
   const speak = a => cap(a.map(c => new Intl.DisplayNames([loc], { type: 'language' }).of(c)).join(sep), l);
-  const italy = new Intl.DisplayNames([loc], { type: 'region' }).of('IT');
   const date = d => cap(new Intl.DateTimeFormat(loc, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}-15`)), l);
   const fill = (s, v) => s.replace(/\{(\w)\}/g, (_, k) => v[k]);
   const facts = (where, langs, tools) => [[x.based, where], [x.speaks, speak(langs)], [x.works, tools]];
@@ -82,7 +81,7 @@ function load(l) {
     visits: v => fill(x.visits, { n: (wide ? num(Math.round(v * 100)) : num(v)) + o.m }),
     games: { 'detective-duck': x.dd, 'bring-back-the-sun': x.bb, 'anomaly-escape-room': x.an, 'mindlock-escape-room': x.ml, 'robber-raccoon': x.rr },
     oliver: { role: x.oR, bio: x.oB, facts: facts(x.st, ['it', 'de', 'en'], 'Luau, Roblox Studio') },
-    andrea: { role: x.aR, bio: x.aB, facts: facts(italy, ['it', 'en'], 'Blender, Ucupaint, Roblox Studio') },
+    andrea: { role: x.aR, bio: x.aB, facts: facts(x.lom, ['it', 'en'], 'Blender, Ucupaint, Roblox Studio') },
     photoAlt: (n, u) => fill(x.photo, { n, u }), avatarAlt: u => fill(x.avatar, { u }),
     story: STORY.map((d, i) => [date(d), x[`t${i + 1}`]]),
     faq: [1, 2, 3, 4, 5].map(i => [x[`q${i}`], x[`a${i}`]]),

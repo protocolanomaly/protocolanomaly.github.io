@@ -43,6 +43,7 @@ based = 拠点
 speaks = 言語
 works = 使用ツール
 st = イタリア、南チロル
+lom = イタリア、ロンバルディア
 photo = {n}（Robloxでは{u}）、Protocol: Anomaly共同創設者
 avatar = {u}のRobloxアバター
 rbx = Robloxプロフィール

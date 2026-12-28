@@ -43,6 +43,7 @@ based = Woont in
 speaks = Spreekt
 works = Werkt met
 st = Zuid-Tirol, Italië
+lom = Lombardije, Italië
 photo = {n}, op Roblox bekend als {u}, medeoprichter van Protocol: Anomaly
 avatar = Roblox-avatar van {u}
 rbx = Roblox-profiel

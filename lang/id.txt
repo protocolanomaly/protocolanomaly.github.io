@@ -43,6 +43,7 @@ based = Lokasi
 speaks = Bahasa
 works = Memakai
 st = Tirol Selatan, Italia
+lom = Lombardia, Italia
 photo = {n}, dikenal di Roblox sebagai {u}, salah satu pendiri Protocol: Anomaly
 avatar = Avatar Roblox {u}
 rbx = Profil Roblox

@@ -43,6 +43,7 @@ based = 위치
 speaks = 언어
 works = 사용 도구
 st = 이탈리아 쥐트티롤
+lom = 이탈리아 롬바르디아
 photo = {n}, Roblox 이름 {u}, Protocol: Anomaly 공동 창립자
 avatar = {u}의 Roblox 아바타
 rbx = Roblox 프로필
