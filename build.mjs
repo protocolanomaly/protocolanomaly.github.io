@@ -5,7 +5,7 @@ import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const SITE_URL = (process.env.SITE_URL || 'https://protocolanomaly.github.io').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://protocolanomaly.com').replace(/\/$/, '');
 const HERE = dirname(fileURLToPath(import.meta.url)), OUT = join(HERE, 'docs');
 const EMAIL = 'protocolanomaly@gmail.com';
 const UPDATED = '2026-12-28';
@@ -370,4 +370,5 @@ write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml
 const alts = [...Object.values(T).map(x => [x.tag, x.path]), ['x-default', '/']].map(([l, p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${p}"/>`).join('');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${Object.values(T).map(x => x.path).map(p => `<url><loc>${SITE_URL}${p}</loc><lastmod>${UPDATED}</lastmod>${alts}</url>`).join('\n')}\n</urlset>\n`);
 write('.nojekyll', '');
+if (!/github\.io$/.test(SITE_URL)) write('CNAME', new URL(SITE_URL).hostname + '\n');
 console.log('Built', SITE_URL);
