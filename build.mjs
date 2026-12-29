@@ -96,7 +96,7 @@ function load(l) {
   return {
     ...x, ...o, tag: o.tag || l, path: l === 'en' ? '/' : `/${l}/`,
     nav: { games: x.nav1, brands: x.nav5, portfolio: o.pf || 'Portfolio', team: x.nav2, story: x.nav3, faq: x.nav4, contact: x.nav6 },
-    stats: [[o.big, x.s1], [l === 'en' ? '468K+' : `${num(468000)}+`, x.s2], [num(11000), x.s3], [x.s4n, x.s4]],
+    stats: [[o.big, x.s1], [l === 'en' ? '468K+' : `${num(468000)}+`, x.s2], [num(11000), x.s3]],
     playGame: g => fill(x.playG, { g }),
     visits: v => fill(x.visits, { n: (wide ? num(Math.round(v * 100)) : num(v)) + o.m }),
     games: { 'detective-duck': x.dd, 'bring-back-the-sun': x.bb, 'anomaly-escape-room': x.an, 'mindlock-escape-room': x.ml, 'robber-raccoon': x.rr },
@@ -104,7 +104,7 @@ function load(l) {
     andrea: { role: x.aR, bio: x.aB, facts: facts(x.lom, ['it', 'en'], 'Blender, Ucupaint, Roblox Studio') },
     photoAlt: (n, u) => fill(x.photo, { n, u }), avatarAlt: u => fill(x.avatar, { u }),
     story: STORY.map((d, i) => [date(d), x[`t${i + 1}`]]).reverse(),
-    faq: [1, 2, 3, 4, 5].map(i => [x[`q${i}`], x[`a${i}`]]),
+    faq: [1, 2, 3, 4, 5, 6].map(i => [x[`q${i}`], x[`a${i}`]]),
   };
 }
 const T = Object.fromEntries(Object.keys(LANGS).map(l => [l, load(l)]));
@@ -172,7 +172,7 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .zoo .pet{position:absolute}.zoo .duck{width:88%;left:9%;top:-15%}.zoo .raccoon{width:58%;left:-9%;bottom:-17%}.zoo .mouse{width:52%;right:-6%;bottom:-6%}
 
 .stats{padding-block:clamp(40px,5vw,64px)}
-.stats dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0}
+.stats dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0}
 .stats div{display:flex;flex-direction:column}.stats dt{order:2;line-height:1.4;margin-top:6px;color:var(--mute);hyphens:auto;overflow-wrap:break-word}
 .stats dd{margin:0;font:800 clamp(26px,3vw,38px)/1.1 Montserrat,system-ui,sans-serif;letter-spacing:-.015em;white-space:nowrap}
 .note{font-size:14px;margin-top:24px;color:var(--mute)}
@@ -205,15 +205,15 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .axes{direction:ltr;position:absolute;top:112px;width:88px;pointer-events:none}.axes text{font-size:11px;font-weight:800;fill:#111}
 .axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}
 .brands .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,88px);align-items:end}.brands .top p{font-size:20px;line-height:1.5}
-.brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px)}
+.brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(20px,3vw,40px)}
 .sk{margin:clamp(32px,4vw,48px) 0 16px}.sketches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sketches img{display:block;width:100%;height:auto;aspect-ratio:1200/638;object-fit:cover}
-.brands li{border-top:2px solid #4a5bb5;padding-top:18px}.brands li p{margin-top:8px;color:#d9dff5}
+.brands li{border-top:2px solid #4a5bb5;padding-top:18px;font-size:21px;line-height:1.3;font-weight:800}
 
 .award .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
 .award img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
 .award p{margin-top:16px}.award .btn{margin-top:28px}
 
-.team .intro{margin-top:14px;font-size:20px;line-height:1.5}
+
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:44px}
 .pic{position:relative;padding:0 24% 0 0;background:linear-gradient(90deg,transparent 30%,#dbe1f3 30%)}
 .pic .face{width:100%;aspect-ratio:4/5;object-fit:cover}.pic .ava{position:absolute;right:2%;bottom:0;height:66%;width:auto}.p1 .ava{height:60%;right:-4%}
@@ -234,7 +234,7 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .faq h3+p{margin:6px 0 28px}.faq div p:last-child{margin-bottom:0}.faq p a{color:var(--blue)}
 
 .contact .w{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);align-items:center}
-.contact p{margin:16px 0 28px;font-size:20px;line-height:1.5}.contact .pet{width:min(100%,340px);margin-inline:auto}.side .btns{justify-content:center;margin-top:28px}
+.contact p{margin:16px 0 28px;font-size:20px;line-height:1.5}.contact .pet{width:min(100%,340px);margin-inline:auto}.contact .write{margin-top:28px}
 .write{display:grid;gap:16px;max-width:640px}.write label{display:grid;gap:6px;font-size:14px;font-weight:800}.write input,.write textarea{font:inherit;font-size:17px;font-weight:500;width:100%;min-height:52px;padding:12px 14px;border:2px solid #fff;border-radius:0;background:#fff;color:var(--ink)}.write textarea{resize:vertical;min-height:150px}.write :is(input,textarea):focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .write .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.write button{border:0;font-family:inherit;font-size:inherit;cursor:pointer}.write button:disabled{opacity:.6;cursor:default}.contact .write p{margin:0;font-size:14px}.contact .write .said{font-size:17px;font-weight:800;color:var(--cyan)}
 footer{background:var(--navy);color:#fff;padding:0 max(5vw,20px) 36px;font-size:14px}
@@ -246,11 +246,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
 @media(max-width:900px){
  header .w{gap:4px}header nav a,.langs summary{padding:0 9px}.langs .long{display:none}.langs .short{display:block}header nav a:not(:first-child,:last-child){display:none}
  .hero .w,.live,.lead-game,.award .w,.faq .w,.brands .top,.contact .w{grid-template-columns:minmax(0,1fr)}
- .hero .w{min-height:0}.hero p,.contact p,.team .intro,.under,.brands .top p,.live p{font-size:17px}.logo{width:190px}.hero h1{margin-top:24px}.zoo{max-width:480px}
- .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .pet{width:min(66vw,280px)}
+ .hero .w{min-height:0}.hero p,.contact p,.under,.brands .top p,.live p{font-size:17px}.logo{width:190px}.hero h1{margin-top:24px}.zoo{max-width:480px}
+ .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.stats dl div:first-child{grid-column:1/-1}.contact .pet{width:min(66vw,280px)}
 }
 @media(max-width:640px){
- body{font-size:16px}.grid,.duo,.brands ul,.sketches{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
+ body{font-size:16px}.grid,.duo,.sketches{grid-template-columns:minmax(0,1fr)}.brands ul{gap:20px 14px}.brands li{font-size:17px;padding-top:14px;hyphens:auto;overflow-wrap:break-word;min-width:0}
  .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 30%;padding:0 6px}.axes{top:auto;right:auto;left:4px;bottom:58px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(88vw,380px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
 }
 @media(max-width:350px){.stats dd{font-size:21px}.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
@@ -338,7 +338,7 @@ function page(lang) {
 <section class="hero navy"><div class="w">
 <div><div class="logo">${mark('mark')}${word}</div>
 <h1>${esc(t.h1)}</h1>
-<p>${live(t.lead)}</p>
+<p>${esc(t.lead)}</p>
 <div class="btns"><a class="btn" href="#games">${esc(t.play)}</a><a class="btn two" href="#brands">${esc(t.nav5)}</a></div></div>
 <div class="zoo" aria-hidden="true">${pet('duck', -.5)}${pet('raccoon', .55)}${pet('mouse', -.35)}</div>
 </div></section>
@@ -375,9 +375,9 @@ ${show(duck)}
 </div></section>
 
 <section class="band navy brands" id="brands"><div class="w">
-<div class="top"><h2>${esc(t.wH)}</h2><p>${esc(t.wP)}</p></div>
-<ul>${[1, 2, 3, 4, 5, 6].map(i => `<li><h3>${esc(t[`w${i}t`])}</h3><p>${esc(t[`w${i}`])}</p></li>`).join('')}</ul>
-<div class="btns"><a class="btn" href="#contact">${esc(t.wB)}</a><a class="btn two" href="#games">${esc(t.gamesH)}</a></div>
+<div class="top"><h2>${esc(t.oH)}</h2><p>${esc(t.wP)}</p></div>
+<ul>${[t.caT, t.o3, t.oC, t.oM, t.oT, t.w5t, t.w1t, t.w3t].map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+<div class="btns"><a class="btn" href="#contact">${esc(t.wB)}</a></div>
 </div></section>
 
 <section class="band award"><div class="w">
@@ -386,7 +386,7 @@ ${show(duck)}
 </div></section>
 
 <section class="band soft team" id="team"><div class="w">
-<h2>${esc(t.teamH)}</h2><p class="intro">${esc(t.teamP)}</p>
+<h2>${esc(t.teamH)}</h2>
 <div class="duo">${person(t.oliver, 'p1', 'nexvon', 'Oliver Bozic', 'Nexvon', 'nexvon-photo.jpg', 'nexvon-avatar.webp', 274, 350, LINKS.liOliver, 'LinkedIn', LINKS.nexvon)}${person(t.andrea, 'p2', 'cookledeveioper', 'Andrea Dibenedetto', 'CookleDeveIoper', 'cookledeveioper-photo.jpg', 'cookledeveioper-roblox-avatar.webp', 355, 630, LINKS.liAndrea, 'LinkedIn', LINKS.cookie)}
 </div></div></section>
 
@@ -397,25 +397,25 @@ ${show(duck)}
 
 <section class="band soft faq" id="faq"><div class="w">
 <h2>${esc(t.faqH)}</h2>
-<div>${t.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a).replace(EMAIL, `<a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>`)}</p>`).join('')}</div>
+<div>${t.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</div>
 </div></section>
 
 <section class="band navy contact" id="contact"><div class="w">
-<div><h2>${esc(t.conH)}</h2><p>${esc(t.conP)}</p>
+<div><h2>${esc(t.conH)}</h2>
 <form class="write" action="mailto:${EMAIL}" method="post" enctype="text/plain" data-ok="${esc(t.fOK)}" data-no="${esc(t.fNo)}" data-mail="${EMAIL}">
 <label>${esc(t.fE)}<input type="email" name="email" required maxlength="200" autocomplete="email" dir="ltr"></label>
 <label>${esc(t.fT)}<input type="text" name="title" required maxlength="150"></label>
 <label>${esc(t.fD)}<textarea name="text" required maxlength="5000" rows="6"></textarea></label>
 <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-<div class="btns"><button class="btn" type="submit">${esc(t.fS)}</button><a class="btn two" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></div>
+<div class="btns"><button class="btn" type="submit">${esc(t.fS)}</button></div>
 <p class="small">${esc(t.fW)}</p><p class="said" role="status" hidden></p>
 </form></div>
-<div class="side"><div aria-hidden="true">${pet('mouse', -.45, 1)}</div><div class="btns">${ext(LINKS.discord, 'Discord', 'btn two')}${ext(LINKS.community, t.join, 'btn two')}</div></div>
+<div class="side"><div aria-hidden="true">${pet('mouse', -.45, 1)}</div></div>
 </div></section>
 </main>
 <footer><div class="w">
 ${mark('')}
-<nav><a href="mailto:${EMAIL}">Email</a>${ext(LINKS.discord, 'Discord')}${ext(LINKS.community, 'Roblox')}${ext(LINKS.youtube, 'YouTube')}${ext(LINKS.tiktok, 'TikTok')}${ext(LINKS.instagram, 'Instagram')}</nav>
+<nav><a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>${ext(LINKS.discord, 'Discord')}${ext(LINKS.community, 'Roblox')}${ext(LINKS.youtube, 'YouTube')}${ext(LINKS.tiktok, 'TikTok')}${ext(LINKS.instagram, 'Instagram')}</nav>
 <p>${esc(t.legal)}</p>
 </div></footer>
 </body>

@@ -12,14 +12,14 @@ Write each language as a native copywriter for a small game studio would, NOT as
 - Two people: CookleDeveIoper (Andrea Dibenedetto, "Cookie", Lombardy) makes 3D models and maps; Nexvon (Oliver Bozic, South Tyrol) writes code and builds the interface. Both design the games. Never say one is above the other.
 - Spelling `CookleDeveIoper` has a capital i, not an L: copy it from en.txt. Key a3 explains this, including the two misspellings, which stay as in en.txt with that language's own quotation marks.
 - Names never translated: game names, Roblox, Roblox Innovation Awards, Roblox Developers Conference, AboutBits, Konverto, React, Vue, SolidWorks, Inventor, Protocol: Anomaly.
-- "nominated" is not "won". w3 = the brand's product inside a game, also in the studio's existing games.
+- "nominated" is not "won".
 
 ## Format
 - File: `lang/<code>.txt`, one `key = text` per line, exactly the same keys and order as `lang/en.txt`, but WITHOUT the key `other`. No empty values, no comments.
 - Keep placeholders: {g} {n} {u} {t} {m}. {n} in `visits` is replaced by e.g. "69.2 million" already in the language; {n} in `now` by a number; {t} by a clock time; {m} by an email address; {g} by a game name (so avoid grammar that needs its gender or case).
-- The figure in `lead` and `t7` must literally contain `104` and be right for ANY number above 104: where the noun changes with the number (Slavic languages, Arabic, Romanian...) use the abbreviation (e.g. "104 mln"). Exceptions already handled by code: ja uses `1億400万`, ko `1억 400만`, zh and zh-TW `1.04 亿` / `1.04 億`.
+- The figure in `t7` must literally contain `104` and be right for ANY number above 104: where the noun changes with the number (Slavic languages, Arabic, Romanian...) use the abbreviation (e.g. "104 mln"). Exceptions already handled by code: ja uses `1億400万`, ko `1억 400만`, zh and zh-TW `1.04 亿` / `1.04 億`.
 - `snote` must contain the month exactly as `new Intl.DateTimeFormat(code+'-u-nu-latn',{month:'long',year:'numeric'})` prints December 2026 (check with node; use nb for no, fil for tl, zh-Hans / zh-Hant). Phrase around it.
-- s1, s2, s3, live follow a big number shown above them ("104M+" / "visits to our games"). s4n + s4 read together ("1 of 4" / "nominees for...").
+- s1, s2, s3, live follow a big number shown above them ("104M+" / "visits to our games").
 - Digits 0-9 only. Nav labels (nav1..nav6), buttons (play, wB, fS) and model names must be short: nav labels at most about 14 letters.
 - mP is a jam tart with a lattice crust (crostata), mF a sniper rifle, vL is the "clay" view (a plain grey model, choose the word 3D artists use), mC a treasure chest.
 - fT is the subject line of a message form, fD the message.
@@ -27,3 +27,5 @@ Write each language as a native copywriter for a small game studio would, NOT as
 
 ## Before you finish
 Read every file again top to bottom as a native reader who has never seen the English, and fix anything that sounds foreign, repeats itself, or mixes forms of address.
+
+- Say each thing once on the page: a new text must not repeat what another section already says. FAQ answers only what the page does not.
