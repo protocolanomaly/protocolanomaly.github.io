@@ -96,7 +96,6 @@ mP = Taart
 mS = Zwaard
 vC = Kleur
 vL = Klei
-vW = Draadmodel
 zi = Inzoomen
 zo = Uitzoomen
 mW = Houten zwaard

@@ -96,7 +96,6 @@ mP = Ciasto
 mS = Miecz
 vC = Kolor
 vL = Glina
-vW = Siatka
 zi = Powiększ
 zo = Pomniejsz
 mW = Drewniany miecz

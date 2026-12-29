@@ -96,7 +96,6 @@ mP = Pai
 mS = Pedang
 vC = Warna
 vL = Tanah liat
-vW = Rangka
 zi = Perbesar
 zo = Perkecil
 mW = Pedang kayu

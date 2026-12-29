@@ -5,7 +5,7 @@
   var pets = [].slice.call(document.querySelectorAll('.pet')), nav = navigator, net = nav.connection || {};
   var able = !!(window.DecompressionStream && window.IntersectionObserver && window.WebGLRenderingContext);
   var light = net.saveData || /2g/.test(net.effectiveType || '') || nav.deviceMemory <= 2 || nav.hardwareConcurrency <= 2;
-  var base = document.currentScript.src.replace(/[^/]*$/, ''), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var src = document.currentScript.src, base = src.replace(/[^/]*$/, ''), ver = src.replace(/^[^?]*/, ''), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var sharp = Math.min(window.devicePixelRatio || 1, innerWidth < 900 ? 1.5 : 2), cache = {}, live = [], raf = 0, last = 0, slow = 0, seen = 0, moving = !calm;
 
   var VS = 'attribute vec4 p;attribute vec4 n;attribute vec2 t;uniform vec4 r;uniform vec4 o;uniform float k;varying vec3 N;varying vec2 T;varying float H;' +
@@ -17,8 +17,8 @@
 
   function load(name) {
     return cache[name] || (cache[name] = Promise.all([
-      fetch(base + name + '.bin.gz').then(function (r) { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }),
-      new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = base + name + (name === 'mouse' ? '-skin.png' : '-skin.webp'); })
+      fetch(base + name + '.bin.gz' + ver).then(function (r) { if (!r.ok) throw 0; return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }),
+      new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = base + name + (name === 'mouse' ? '-skin.png' : '-skin.webp') + ver; })
     ]));
   }
   function program(gl) {
@@ -36,8 +36,8 @@
       var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(d[0], at, v * a[2]), gl.STATIC_DRAW); at += v * a[2]; m.b.push([b, a[0], a[1]]);
     });
     for (var pos = new Int16Array(d[0], 8, v * 4), i = 1; i < pos.length; i += 4) max = Math.max(max, -pos[i]);
-    m.floor = max / 32767; m.tri = new Uint16Array(d[0], at, m.n); m.i = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.tri, gl.STATIC_DRAW);
+    m.floor = max / 32767;  m.i = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(d[0], at, m.n), gl.STATIC_DRAW);
     m.t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, m.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, d[1]);
     if (name === 'mouse') { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); }
     else { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
@@ -109,10 +109,7 @@
       use(gl, grid); gl.uniform4f(u.o, 0, 1, fit, cur.floor + .004); gl.uniform4f(u.f, .32, .32, .32, 2); gl.drawElements(gl.LINES, grid.n, gl.UNSIGNED_SHORT, 0);
       gl.uniform4f(u.f, .6, .25, .29, 2); gl.drawElements(gl.LINES, 2, gl.UNSIGNED_SHORT, grid.n * 2); gl.uniform4f(u.f, .4, .54, .17, 2); gl.drawElements(gl.LINES, 2, gl.UNSIGNED_SHORT, grid.n * 2 + 4);
       use(gl, cur); gl.uniform4f(u.o, 0, 1, fit, 0);
-      if (mode === 'wire') {
-        if (!cur.w) { for (var seenEdge = {}, e = [], t = cur.tri, i = 0; i < t.length; i++) { var a = t[i], b = t[i % 3 === 2 ? i - 2 : i + 1], k = a < b ? a * 65536 + b : b * 65536 + a; if (!seenEdge[k]) { seenEdge[k] = 1; e.push(a, b); } } cur.wn = e.length; cur.w = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, cur.w); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(e), gl.STATIC_DRAW); }
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, cur.w); gl.uniform4f(u.f, .82, .82, .82, 2); gl.drawElements(gl.LINES, cur.wn, gl.UNSIGNED_SHORT, 0);
-      } else { gl.uniform4f(u.f, .66, .66, .66, mode === 'clay' ? 1 : 0); gl.drawElements(gl.TRIANGLES, cur.n, gl.UNSIGNED_SHORT, 0); }
+      gl.uniform4f(u.f, .66, .66, .66, mode === 'clay' ? 1 : 0); gl.drawElements(gl.TRIANGLES, cur.n, gl.UNSIGNED_SHORT, 0);
       // Blender's axes: Z is up.
       [[1, 0, 0], [0, 0, -1], [0, 1, 0]].forEach(function (v, i) { var x = Math.cos(yaw) * v[0] + Math.sin(yaw) * v[2], z = Math.cos(yaw) * v[2] - Math.sin(yaw) * v[0], y = Math.cos(tilt) * v[1] - Math.sin(tilt) * z; x *= 26; y *= -26; axes[i].firstChild.setAttribute('d', 'M0 0L' + x + ' ' + y); axes[i].lastChild.setAttribute('transform', 'translate(' + x + ' ' + y + ')'); });
       stage.classList.add('is3d'); if (spin) paint();
@@ -133,7 +130,7 @@
     function show(tab) {
       name = tab.dataset.m; tabs.forEach(function (b) { b.setAttribute('aria-pressed', b === tab); }); pic.alt = tab.textContent;
       // Models we have no 3D file for are shown as a picture in the same frame.
-      photo = 'photo' in tab.dataset; box.classList.toggle('photo', photo); pic.src = base + (photo ? 'model-' + name + '.webp' : name + '-still.webp');
+      photo = 'photo' in tab.dataset; box.classList.toggle('photo', photo); pic.src = base + (photo ? 'model-' + name + '.webp' : name + '-still.webp') + ver;
       if (photo) { cur = null; stage.classList.remove('is3d'); return; }
       var want = name; if (!begin()) { box.classList.add('flat'); return; } if (!meshes[want]) stage.classList.remove('is3d');
       load(want).then(function (d) { if (want !== name) return; cur = meshes[want] || (meshes[want] = mesh(gl, d, want)); yaw = +tab.dataset.yaw; tilt = +tab.dataset.tilt; zoom = 1; spin = 0; paint(); }).catch(function () { delete cache[want]; });

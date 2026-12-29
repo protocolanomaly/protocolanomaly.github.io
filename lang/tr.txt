@@ -96,7 +96,6 @@ mP = Turta
 mS = Kılıç
 vC = Renk
 vL = Kil
-vW = Tel kafes
 zi = Yakınlaştır
 zo = Uzaklaştır
 mW = Tahta kılıç

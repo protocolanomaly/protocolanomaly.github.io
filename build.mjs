@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readdirSync } from 'node:fs';
 // Builds the Protocol: Anomaly website into docs/.
 // Run:  node build.mjs
 // Moving to your own domain? Change SITE_URL below, run again, push.
@@ -61,6 +63,8 @@ const cap = (s, l) => s.charAt(0).toLocaleUpperCase(l) + s.slice(1);
 const moreList = Object.fromEntries(MORE.map(c => [c, MORE_NAMES[c] || cap(new Intl.DisplayNames([c], { type: 'language', fallback: 'none' }).of(c) || '', c)]).sort((a, b) => a[1].localeCompare(b[1], 'en')));
 for (const [c, n] of Object.entries(moreList)) if (!n) throw new Error(`No name for ${c}`);
 
+// Changes whenever a script, model or picture changes, so phones never mix old and new files.
+const V = createHash('sha1').update(['pets.js', 'page.js', 'lang.js'].map(f => readFileSync(join(HERE, f))).concat(readdirSync(join(OUT, 'assets')).filter(f => /\.gz$|-skin\.|-still\.|^model-/.test(f)).sort().map(f => readFileSync(join(OUT, 'assets', f)))).map(x => x.toString('base64')).join()).digest('hex').slice(0, 8);
 const STORY = ['2024-12', '2025-03', '2025-08', '2025-10', '2026-05', '2026-09', '2026-12'];
 const KEYS = Object.keys(readLang('en'));
 function readLang(l) {
@@ -257,9 +261,9 @@ function head(t, lang, A) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="${A}/lang.js"></script>
-<script src="${A}/page.js" defer></script>
-<script src="${A}/pets.js" defer></script>
+<script src="${A}/lang.js?v=${V}"></script>
+<script src="${A}/page.js?v=${V}" defer></script>
+<script src="${A}/pets.js?v=${V}" defer></script>
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
 <link rel="canonical" href="${SITE_URL}${t.path}">
@@ -303,7 +307,7 @@ function page(lang) {
     const all = [...(g.video ? [`<video src="${A}/${g.video}" poster="${A}/${g.poster}" width="1280" height="720" muted playsinline controls preload="none" aria-label="${esc(`${g.name}: ${t.trailer}`)}"></video>`] : []), ...g.slides.map((f, i) => `<img src="${A}/${f}" width="1600" height="900"${g.video || i ? ' loading="lazy"' : ''} alt="${esc(g.name)}">`)];
     return `<div class="show cut" role="group" aria-label="${esc(g.name)}"><div class="track" tabindex="0">${all.join('')}</div><button class="prev" type="button" aria-label="${esc(t.prev)}">${arrow('M15 5l-7 7 7 7')}</button><button class="next" type="button" aria-label="${esc(t.next)}">${arrow('M9 5l7 7-7 7')}</button><div class="dots" aria-hidden="true">${all.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div></div>`;
   };
-  const pet = (m, yaw, lazy) => `<span class="pet ${m}" data-m="${m}" data-yaw="${yaw}"><img src="${A}/${m}-still.webp" width="640" height="640"${lazy ? ' loading="lazy"' : ''} alt=""></span>`;
+  const pet = (m, yaw, lazy) => `<span class="pet ${m}" data-m="${m}" data-yaw="${yaw}"><img src="${A}/${m}-still.webp?v=${V}" width="640" height="640"${lazy ? ' loading="lazy"' : ''} alt=""></span>`;
   const now = g => `<p class="now" data-game="${g.id}" data-text="${esc(t.now)}" hidden></p>`;
   return `${head(t, lang, A)}
 <body>
@@ -346,9 +350,9 @@ ${show(duck)}
 <section class="band soft" id="portfolio"><div class="w">
 <h2>Portfolio</h2><p class="under">${esc(t.pfP)}</p>
 <div class="viewer">
-<div class="stage" tabindex="0" role="img" aria-label="${esc(t.pfP)}"><img src="${A}/duck-still.webp" width="640" height="640" loading="lazy" alt=""></div>
+<div class="stage" tabindex="0" role="img" aria-label="${esc(t.pfP)}"><img src="${A}/duck-still.webp?v=${V}" width="640" height="640" loading="lazy" alt=""></div>
 <div class="pick">${[['duck', t.mD, -.6, .22], ['raccoon', t.mR, .6, .25], ['mouse', t.mM, -.4, .18], ['pie', t.mP, .5, .72], ['woodsword', t.mW, .45, .12], ['sword', t.mS, .45, .12]].map(([m, n, y, x], i) => `<button type="button" data-m="${m}" data-yaw="${y}" data-tilt="${x}" aria-pressed="${!i}">${esc(n)}</button>`).join('')}${[['chest', t.mC], ['rifle', t.mF], ['knife', t.mK]].map(([m, n]) => `<button type="button" data-m="${m}" data-photo aria-pressed="false">${esc(n)}</button>`).join('')}</div>
-<div class="views">${[['color', t.vC], ['clay', t.vL], ['wire', t.vW]].map(([v, n], i) => `<button type="button" data-view="${v}" aria-pressed="${!i}">${esc(n)}</button>`).join('')}</div>
+<div class="views">${[['color', t.vC], ['clay', t.vL]].map(([v, n], i) => `<button type="button" data-view="${v}" aria-pressed="${!i}">${esc(n)}</button>`).join('')}</div>
 <svg class="axes" viewBox="-38 -38 76 76" aria-hidden="true">${[['X', '#ff3352'], ['Y', '#8bdc00'], ['Z', '#2890ff']].map(([n, c]) => `<g><path stroke="${c}" stroke-width="2.5"/><g><circle r="8.5" fill="${c}"/><text y="3.8" text-anchor="middle">${n}</text></g></g>`).join('')}</svg>
 <div class="zoom"><button type="button" class="in" aria-label="${esc(t.zi)}">+</button><button type="button" class="out" aria-label="${esc(t.zo)}">−</button></div>
 </div>

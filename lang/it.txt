@@ -96,7 +96,6 @@ mP = Crostata
 mS = Spada
 vC = Colore
 vL = Argilla
-vW = Reticolo
 zi = Ingrandisci
 zo = Rimpicciolisci
 mW = Spada di legno

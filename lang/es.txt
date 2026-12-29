@@ -96,7 +96,6 @@ mP = Tarta
 mS = Espada
 vC = Color
 vL = Arcilla
-vW = Malla
 zi = Acercar
 zo = Alejar
 mW = Espada de madera

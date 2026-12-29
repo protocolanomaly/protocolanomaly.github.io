@@ -96,7 +96,6 @@ mP = Pie
 mS = Sword
 vC = Color
 vL = Clay
-vW = Wireframe
 zi = Zoom in
 zo = Zoom out
 mW = Wooden sword

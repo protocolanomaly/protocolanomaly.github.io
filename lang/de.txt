@@ -96,7 +96,6 @@ mP = Kuchen
 mS = Schwert
 vC = Farbe
 vL = Ton
-vW = Drahtgitter
 zi = Vergrößern
 zo = Verkleinern
 mW = Holzschwert

@@ -96,7 +96,6 @@ mP = Bánh nướng
 mS = Kiếm
 vC = Màu
 vL = Đất sét
-vW = Khung lưới
 zi = Phóng to
 zo = Thu nhỏ
 mW = Kiếm gỗ

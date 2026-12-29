@@ -96,7 +96,6 @@ mP = Tarte
 mS = Épée
 vC = Couleur
 vL = Argile
-vW = Filaire
 zi = Zoomer
 zo = Dézoomer
 mW = Épée en bois

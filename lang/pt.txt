@@ -96,7 +96,6 @@ mP = Torta
 mS = Espada
 vC = Cor
 vL = Argila
-vW = Malha
 zi = Aproximar
 zo = Afastar
 mW = Espada de madeira
