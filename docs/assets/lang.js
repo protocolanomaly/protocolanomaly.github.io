@@ -1,8 +1,8 @@
 // Picks the visitor's language and fills the language menu.
 // Location comes from the device's time zone, so nothing is sent to anyone.
 (function () {
-  var SITE = 'https://protocolanomaly.com', OWN = {"en":"English","it":"Italiano","de":"Deutsch","es":"Español","fr":"Français","pt":"Português","nl":"Nederlands","pl":"Polski","tr":"Türkçe","ru":"Русский","ar":"العربية","id":"Bahasa Indonesia","vi":"Tiếng Việt","ja":"日本語","ko":"한국어","zh":"简体中文"}, MORE = {"af":"Afrikaans","az":"Azərbaycan","jw":"Basa Jawa","su":"Basa Sunda","bs":"Bosanski","ca":"Català","ceb":"Cebuano","cs":"Čeština","sn":"ChiShona","cy":"Cymraeg","da":"Dansk","yo":"Èdè Yorùbá","et":"Eesti","eo":"Esperanto","eu":"Euskara","tl":"Filipino","ga":"Gaeilge","sm":"Gagana Samoa","gd":"Gàidhlig","gl":"Galego","ha":"Hausa","hr":"Hrvatski","ig":"Igbo","rw":"Ikinyarwanda","xh":"IsiXhosa","zu":"IsiZulu","is":"Íslenska","sw":"Kiswahili","ku":"Kurdî","lv":"Latviešu","lb":"Lëtzebuergesch","lt":"Lietuvių","ln":"Lingála","hu":"Magyar","mg":"Malagasy","mt":"Malti","mi":"Māori","ms":"Melayu","no":"Norsk","uz":"O‘zbek","ro":"Română","sq":"Shqip","sk":"Slovenčina","sl":"Slovenščina","so":"Soomaali","fi":"Suomi","sv":"Svenska","tk":"Türkmen dili","el":"Ελληνικά","be":"Беларуская","bg":"Български","ky":"Кыргызча","kk":"Қазақ тілі","mk":"Македонски","mn":"Монгол","sr":"Српски","tt":"Татар","tg":"Тоҷикӣ","uk":"Українська","ka":"Ქართული","hy":"Հայերեն","yi":"ייִדיש","he":"עברית","ug":"ئۇيغۇرچە","ur":"اردو","ps":"پښتو","sd":"سنڌي","fa":"فارسی","ti":"ትግርኛ","am":"አማርኛ","ne":"नेपाली","mr":"मराठी","hi":"हिन्दी","as":"অসমীয়া","bn":"বাংলা","pa":"ਪੰਜਾਬੀ","gu":"ગુજરાતી","or":"ଓଡ଼ିଆ","ta":"தமிழ்","te":"తెలుగు","kn":"ಕನ್ನಡ","ml":"മലയാളം","si":"සිංහල","th":"ไทย","lo":"ລາວ","my":"မြန်မာ","km":"ខ្មែរ","zh-TW":"繁體中文"};
-  // Languages spoken where each time zone is. Languages without a page of ours are only suggested.
+  var OWN = {"en":"English","it":"Italiano","de":"Deutsch","es":"Español","fr":"Français","pt":"Português","nl":"Nederlands","pl":"Polski","tr":"Türkçe","ru":"Русский","ar":"العربية","id":"Bahasa Indonesia","vi":"Tiếng Việt","ja":"日本語","ko":"한국어","zh":"简体中文","zh-TW":"繁體中文","sv":"Svenska","da":"Dansk","no":"Norsk","fi":"Suomi","cs":"Čeština","sk":"Slovenčina","hu":"Magyar","ro":"Română","hr":"Hrvatski","sr":"Српски","bg":"Български","uk":"Українська","el":"Ελληνικά","he":"עברית","hi":"हिन्दी","th":"ไทย","ms":"Bahasa Melayu","tl":"Filipino"};
+  // Languages spoken where each time zone is.
   var ZONES = {
     'it,de': 'Europe/Rome', 'it': 'Europe/San_Marino Europe/Vatican',
     'de': 'Europe/Berlin Europe/Busingen Europe/Vienna Europe/Vaduz', 'de,fr,it': 'Europe/Zurich',
@@ -33,14 +33,14 @@
   function first(a, f) { for (var i = 0; i < a.length; i++) if (f(a[i])) return a[i]; }
   // Where they are decides. If several languages are spoken there, their browser breaks the tie.
   var best = first(browser, function (l) { return own(l) && here.indexOf(l) >= 0; }) || first(here, own) || first(browser, own) || 'en';
-  var likely = [best].concat(here, browser, 'en').filter(function (l, i, a) { return (OWN[l] || MORE[l]) && a.indexOf(l) === i; });
+  var likely = [best].concat(here, browser, 'en').filter(function (l, i, a) { return OWN[l] && a.indexOf(l) === i; });
 
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var root = document.documentElement, page = root.getAttribute('data-l'), proxied = /translate\.goog$/.test(location.hostname);
+  var root = document.documentElement, page = root.getAttribute('data-l');
   var inside = document.referrer && document.referrer.indexOf(location.origin + '/') === 0;
   // Only the main address switches by itself. A link to one language always opens that language.
-  if (page === 'en' && !proxied && !(inside && !saved)) {
+  if (page === 'en' && !(inside && !saved)) {
     var go = own(saved) ? saved : best;
     if (go !== 'en') { location.replace(go + '/' + location.hash); return; }
   }
@@ -48,20 +48,15 @@
   document.addEventListener('DOMContentLoaded', function () {
     var menu = document.querySelector('.langs');
     if (!menu) return;
-    var base = proxied ? SITE + '/' : page === 'en' ? './' : '../';
+    var base = page === 'en' ? './' : '../';
     function link(l) {
       var a = document.createElement('a');
-      a.textContent = OWN[l] || MORE[l]; a.lang = l; a.dir = 'auto';
-      if (OWN[l]) { a.href = base + (l === 'en' ? '' : l + '/'); a.setAttribute('data-l', l); }
-      else { a.href = 'https://' + SITE.replace(/^https?:\/\//, '').replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog/?_x_tr_sl=en&_x_tr_tl=' + l + '&_x_tr_hl=' + l; a.rel = 'nofollow'; }
+      a.textContent = OWN[l]; a.lang = l; a.dir = 'auto'; a.href = base + (l === 'en' ? '' : l + '/'); a.setAttribute('data-l', l);
       return a;
     }
-    if (proxied) [].forEach.call(menu.querySelectorAll('.own a'), function (a) { a.replaceWith(link(a.getAttribute('data-l'))); });
-    var sug = menu.querySelector('.sug'), more = menu.querySelector('.more');
+    var sug = menu.querySelector('.sug');
     likely.filter(function (l) { return l !== page; }).slice(0, 4).forEach(function (l) { sug.appendChild(link(l)); });
     if (sug.children.length) sug.parentNode.hidden = false;
-    Object.keys(MORE).forEach(function (l) { more.appendChild(link(l)); });
-    more.parentNode.hidden = false;
     menu.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-l]');
       if (a) try { localStorage.setItem('lang', a.getAttribute('data-l')); } catch (x) {}

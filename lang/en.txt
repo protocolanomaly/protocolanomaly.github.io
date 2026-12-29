@@ -8,7 +8,6 @@ nav4 = Questions
 lang = Language
 sug = Suggested for you
 all = All languages
-other = Another language (Google Translate)
 h1 = Roblox games for players and brands
 lead = Protocol: Anomaly is two developers from Italy, CookleDeveIoper and Nexvon. Our mystery and escape games have had over 104 million visits.
 play = Play our games

@@ -1,9 +1,9 @@
 # Protocol: Anomaly website
 
-The finished site is in `docs/`: English at `/`, 15 more languages at `/it/`, `/de/` and so on. No cookies, no trackers, no server needed.
+The finished site is in `docs/`: English at `/`, 34 more languages at `/it/`, `/de/` and so on. No cookies, no trackers, no server needed.
 
 ## Change something
-- Texts: `lang/<language>.txt`, one `key = text` per line. Keep the same keys in every file.
+- Texts: `lang/<language>.txt`, one `key = text` per line. Keep the same keys in every file. When a text changes, rewrite that line in every language following `lang/STYLE.md`; no machine translation service is used.
 - Numbers, links, email and design: `build.mjs`. Images: `docs/assets/`.
 - Then run `node build.mjs`, commit and push.
 

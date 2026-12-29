@@ -42,26 +42,40 @@ const LANGS = {
   en: { name: 'English', og: 'en_US', m: 'M', big: '104M+' },
   it: { name: 'Italiano', og: 'it_IT', m: ' milioni', big: '104 mln+' },
   de: { name: 'Deutsch', og: 'de_DE', m: ' Mio.', big: '104 Mio.+' },
-  es: { name: 'Español', og: 'es_ES', m: ' millones', big: '104 M+' },
+  es: { name: 'Español', og: 'es_ES', m: ' millones', big: '104 M+', pf: 'Portafolio' },
   fr: { name: 'Français', og: 'fr_FR', m: ' millions', big: '104 M+' },
-  pt: { name: 'Português', og: 'pt_BR', m: ' milhões', big: '104 mi+' },
+  pt: { name: 'Português', og: 'pt_BR', m: ' milhões', big: '104 mi+', pf: 'Portfólio' },
   nl: { name: 'Nederlands', og: 'nl_NL', m: ' miljoen', big: '104 mln+' },
   pl: { name: 'Polski', og: 'pl_PL', m: ' mln', big: '104 mln+' },
-  tr: { name: 'Türkçe', og: 'tr_TR', m: ' milyon', big: '104 Mn+' },
-  ru: { name: 'Русский', og: 'ru_RU', m: ' млн', big: '104 млн+', plain: 1 },
-  ar: { name: 'العربية', og: 'ar_AR', m: ' مليون', big: '104M+', plain: 1, rtl: 1 },
-  id: { name: 'Bahasa Indonesia', og: 'id_ID', m: ' juta', big: '104 jt+' },
+  tr: { name: 'Türkçe', og: 'tr_TR', m: ' milyon', big: '104 Mn+', pf: 'Portfolyo' },
+  ru: { name: 'Русский', og: 'ru_RU', m: ' млн', big: '104 млн+', plain: 1, pf: 'Портфолио' },
+  ar: { name: 'العربية', og: 'ar_AR', m: ' مليون', big: '104M+', plain: 1, rtl: 1, pf: 'أعمالنا' },
+  id: { name: 'Bahasa Indonesia', og: 'id_ID', m: ' juta', big: '104 jt+', pf: 'Portofolio' },
   vi: { name: 'Tiếng Việt', og: 'vi_VN', m: ' triệu', big: '104 triệu+', plain: 1 },
-  ja: { name: '日本語', og: 'ja_JP', m: '万', big: '1.04億+', plain: 1 },
-  ko: { name: '한국어', og: 'ko_KR', m: '만', big: '1.04억+', plain: 1 },
-  zh: { name: '简体中文', og: 'zh_CN', tag: 'zh-Hans', m: '万', big: '1.04亿+', plain: 1 },
+  ja: { name: '日本語', og: 'ja_JP', m: '万', big: '1.04億+', plain: 1, pf: '作品集' },
+  ko: { name: '한국어', og: 'ko_KR', m: '만', big: '1.04억+', plain: 1, pf: '포트폴리오' },
+  zh: { name: '简体中文', og: 'zh_CN', tag: 'zh-Hans', m: '万', big: '1.04亿+', plain: 1, pf: '作品集' },
+  'zh-TW': { name: '繁體中文', og: 'zh_TW', tag: 'zh-Hant', m: '萬', big: '1.04億+', plain: 1, pf: '作品集' },
+  sv: { name: 'Svenska', og: 'sv_SE', m: ' miljoner', big: '104 mn+' },
+  da: { name: 'Dansk', og: 'da_DK', m: ' mio.', big: '104 mio.+' },
+  no: { name: 'Norsk', og: 'nb_NO', tag: 'nb', m: ' millioner', big: '104 mill.+' },
+  fi: { name: 'Suomi', og: 'fi_FI', m: ' miljoonaa', big: '104 milj.+' },
+  cs: { name: 'Čeština', og: 'cs_CZ', m: ' mil.', big: '104 mil.+' },
+  sk: { name: 'Slovenčina', og: 'sk_SK', m: ' mil.', big: '104 mil.+', pf: 'Portfólio' },
+  hu: { name: 'Magyar', og: 'hu_HU', m: ' millió', big: '104 M+', pf: 'Portfólió' },
+  ro: { name: 'Română', og: 'ro_RO', m: ' mil.', big: '104 mil.+', pf: 'Portofoliu' },
+  hr: { name: 'Hrvatski', og: 'hr_HR', m: ' mil.', big: '104 mil.+' },
+  sr: { name: 'Српски', og: 'sr_RS', m: ' мил.', big: '104 мил.+', plain: 1, pf: 'Портфолио' },
+  bg: { name: 'Български', og: 'bg_BG', m: ' млн.', big: '104 млн.+', plain: 1, pf: 'Портфолио' },
+  uk: { name: 'Українська', og: 'uk_UA', m: ' млн', big: '104 млн+', plain: 1, pf: 'Портфоліо' },
+  el: { name: 'Ελληνικά', og: 'el_GR', m: ' εκατ.', big: '104 εκ.+', plain: 1, pf: 'Χαρτοφυλάκιο' },
+  he: { name: 'עברית', og: 'he_IL', m: ' מיליון', big: '104M+', plain: 1, rtl: 1, pf: 'תיק עבודות' },
+  hi: { name: 'हिन्दी', og: 'hi_IN', m: ' मिलियन', big: '104M+', plain: 1, pf: 'पोर्टफ़ोलियो' },
+  th: { name: 'ไทย', og: 'th_TH', m: ' ล้าน', big: '104 ล้าน+', plain: 1, pf: 'ผลงาน' },
+  ms: { name: 'Bahasa Melayu', og: 'ms_MY', m: ' juta', big: '104 juta+', pf: 'Portfolio' },
+  tl: { name: 'Filipino', og: 'fil_PH', tag: 'fil', m: ' milyon', big: '104M+' },
 };
-// Every other language opens through Google Translate.
-const MORE = 'af sq am hy as az eu be bn bs bg my ca ceb zh-TW hr cs da eo et fi gl ka el gu ha he hi hu is ig ga jw kn kk km rw ku ky lo lv ln lt lb mk mg ms ml mt mi mr mn ne no or ps fa pa ro sm gd sr sn sd si sk sl so su sw sv tl tg ta tt te th ti tk uk ur ug uz cy xh yi yo zu'.split(' ');
-const MORE_NAMES = { 'zh-TW': '繁體中文', jw: 'Basa Jawa', tl: 'Filipino', ku: 'Kurdî', no: 'Norsk', ceb: 'Cebuano', mg: 'Malagasy', sm: 'Gagana Samoa', ln: 'Lingála', su: 'Basa Sunda', ti: 'ትግርኛ', tt: 'Татар', eo: 'Esperanto', yi: 'ייִדיש' };
 const cap = (s, l) => s.charAt(0).toLocaleUpperCase(l) + s.slice(1);
-const moreList = Object.fromEntries(MORE.map(c => [c, MORE_NAMES[c] || cap(new Intl.DisplayNames([c], { type: 'language', fallback: 'none' }).of(c) || '', c)]).sort((a, b) => a[1].localeCompare(b[1], 'en')));
-for (const [c, n] of Object.entries(moreList)) if (!n) throw new Error(`No name for ${c}`);
 
 // Changes whenever a script, model or picture changes, so phones never mix old and new files.
 const V = createHash('sha1').update(['pets.js', 'page.js', 'lang.js'].map(f => readFileSync(join(HERE, f))).concat(readdirSync(join(OUT, 'assets')).filter(f => /\.gz$|-skin\.|-still\.|^model-/.test(f)).sort().map(f => readFileSync(join(OUT, 'assets', f)))).map(x => x.toString('base64')).join()).digest('hex').slice(0, 8);
@@ -74,14 +88,14 @@ function load(l) {
   const x = readLang(l), o = LANGS[l], loc = `${o.tag || l}-u-nu-latn`;
   for (const k of KEYS) if (!x[k]) throw new Error(`lang/${l}.txt is missing "${k}"`);
   const num = n => new Intl.NumberFormat(loc).format(n);
-  const wide = /^(ja|ko|zh)$/.test(l), sep = { ja: '、', zh: '、', ar: '، ' }[l] || ', ';
+  const wide = /^(ja|ko|zh)/.test(l), sep = { ja: '、', zh: '、', 'zh-TW': '、', ar: '، ' }[l] || ', ';
   const speak = a => cap(a.map(c => new Intl.DisplayNames([loc], { type: 'language' }).of(c)).join(sep), l);
   const date = d => cap(new Intl.DateTimeFormat(loc, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}-15`)), l);
   const fill = (s, v) => s.replace(/\{(\w)\}/g, (_, k) => v[k]);
   const facts = (where, langs, tools) => [[x.based, where], [x.speaks, speak(langs)], [x.works, tools]];
   return {
     ...x, ...o, tag: o.tag || l, path: l === 'en' ? '/' : `/${l}/`,
-    nav: { games: x.nav1, brands: x.nav5, portfolio: 'Portfolio', team: x.nav2, story: x.nav3, faq: x.nav4, contact: x.nav6 },
+    nav: { games: x.nav1, brands: x.nav5, portfolio: o.pf || 'Portfolio', team: x.nav2, story: x.nav3, faq: x.nav4, contact: x.nav6 },
     stats: [[o.big, x.s1], [l === 'en' ? '468K+' : `${num(468000)}+`, x.s2], [num(11000), x.s3], [x.s4n, x.s4]],
     playGame: g => fill(x.playG, { g }),
     visits: v => fill(x.visits, { n: (wide ? num(Math.round(v * 100)) : num(v)) + o.m }),
@@ -142,7 +156,7 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .langs summary{gap:8px;cursor:pointer;list-style:none}.langs summary::-webkit-details-marker{display:none}
 .langs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.langs .short{display:none}
 .panel{position:absolute;top:100%;inset-inline-end:0;width:min(600px,100%);max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain;background:#fff;color:var(--ink);padding:20px;box-shadow:0 18px 40px #050b3d66}
-.panel b,.panel .all summary{font-weight:800;font-size:14px}.panel>div+div,.panel .all{margin-top:18px}.panel .all summary{color:var(--blue);padding:0}.panel .all summary:hover{color:var(--ink)}.panel .all summary::before{content:"+";font-size:20px}.panel .all[open] summary::before{content:"–"}
+.panel b{font-weight:800;font-size:14px}.panel>div+div{margin-top:18px}
 .set{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:2px 8px;margin:6px -10px 0}
 .set a{display:flex;align-items:center;min-height:44px;padding:4px 10px;line-height:1.25;text-decoration:none}.set a:hover{background:#e3e8f7}.set [aria-current]{background:var(--blue);color:#fff}
 .sug a{background:var(--soft)}.sug{gap:8px;margin-inline:0}
@@ -238,7 +252,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
  body{font-size:16px}.grid,.duo,.brands ul{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
  .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 30%;padding:0 6px}.axes{top:auto;right:auto;left:4px;bottom:58px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(88vw,380px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
 }
-@media(max-width:350px){.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
+@media(max-width:350px){.stats dd{font-size:21px}.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live .count i,.now::before{animation:none}}
 `;
 
@@ -317,8 +331,7 @@ function page(lang) {
 <nav>${Object.entries(t.nav).map(([k, v]) => `<a href="#${k}">${esc(v)}</a>`).join('')}</nav>
 <details class="langs"><summary aria-label="${esc(t.lang)}: ${t.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.4 3 4.6 6 4.6 9.500s-1.200 6.500-4.600 9.500c-3.400-3-4.600-6-4.600-9.500S8.600 5.500 12 2.500Z"/></svg><span class="long">${t.name}</span><span class="short">${lang.toUpperCase()}</span></summary>
 <div class="panel"><div hidden><b>${esc(t.sug)}</b><div class="set sug"></div></div>
-<div><b>${esc(t.all)}</b><div class="set own">${Object.entries(T).map(([l, x]) => `<a href="${base}${l === 'en' ? '' : `${l}/`}" data-l="${l}" lang="${x.tag}" hreflang="${x.tag}"${l === lang ? ' aria-current="page"' : ''}>${x.name}</a>`).join('')}</div></div>
-<details class="all" hidden><summary>${esc(t.other)}</summary><div class="set more"></div></details></div></details>
+<div><b>${esc(t.all)}</b><div class="set own">${Object.entries(T).map(([l, x]) => `<a href="${base}${l === 'en' ? '' : `${l}/`}" data-l="${l}" lang="${x.tag}" hreflang="${x.tag}"${l === lang ? ' aria-current="page"' : ''}>${x.name}</a>`).join('')}</div></div></div></details>
 </div></header>
 <main id="main">
 <section class="hero navy"><div class="w">
@@ -348,7 +361,7 @@ ${show(duck)}
 </div></section>
 
 <section class="band soft" id="portfolio"><div class="w">
-<h2>Portfolio</h2><p class="under">${esc(t.pfP)}</p>
+<h2>${esc(t.nav.portfolio)}</h2><p class="under">${esc(t.pfP)}</p>
 <div class="viewer">
 <div class="stage" tabindex="0" role="img" aria-label="${esc(t.pfP)}"><img src="${A}/duck-still.webp?v=${V}" width="640" height="640" loading="lazy" alt=""></div>
 <div class="pick">${[['duck', t.mD, -.6, .22], ['raccoon', t.mR, .6, .25], ['mouse', t.mM, -.4, .18], ['pie', t.mP, .5, .72], ['woodsword', t.mW, .45, .12], ['sword', t.mS, .45, .12]].map(([m, n, y, x], i) => `<button type="button" data-m="${m}" data-yaw="${y}" data-tilt="${x}" aria-pressed="${!i}">${esc(n)}</button>`).join('')}${[['chest', t.mC], ['rifle', t.mF], ['knife', t.mK]].map(([m, n]) => `<button type="button" data-m="${m}" data-photo aria-pressed="false">${esc(n)}</button>`).join('')}</div>
@@ -408,13 +421,13 @@ ${mark('')}
 }
 
 const write = (p, s) => { const f = join(OUT, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, s); };
-// Google Translate starts from the English page: keep names as they are.
-// The spaces around a name go inside the span, or Google drops them.
+// If a visitor's browser translates the English page, names stay as they are.
+// The spaces around a name go inside the span, or translators drop them.
 const NAMES = / ?(?:Protocol: Anomaly|Abandoned: Escape Room|Anomaly: Escape Room|Mindlock: Escape Room|Detective Duck|Bring Back The Sun!|Robber Raccoon|CookleDeveIoper|CookleDeveloper|CookieDeveloper|Cookie\b|Nexvon|Oliver Bozic|Andrea Dibenedetto|Roblox Innovation Awards|Roblox Developers Conference|AboutBits|Konverto|Luau|Ucupaint|Blender) ?/g;
 const keepNames = html => { const i = html.indexOf('<body>'); return html.slice(0, i) + html.slice(i).replace(/>([^<]+)</g, (_, text) => `>${text.replace(NAMES, '<span translate="no">$&</span>')}<`); };
 for (const l of Object.keys(LANGS)) write(`${l === 'en' ? '' : `${l}/`}index.html`, l === 'en' ? keepNames(page(l)) : page(l));
 const names = Object.fromEntries(Object.entries(LANGS).map(([l, o]) => [l, o.name]));
-write('assets/lang.js', readFileSync(join(HERE, 'lang.js'), 'utf8').replace('__SITE__', SITE_URL).replace('__OWN__', JSON.stringify(names)).replace('__MORE__', JSON.stringify(moreList)));
+write('assets/lang.js', readFileSync(join(HERE, 'lang.js'), 'utf8').replace('__OWN__', JSON.stringify(names)));
 // The 404 page is served from any depth, so it uses full addresses.
 {
   const t = T.en, [h, p, b] = NOT_FOUND;
