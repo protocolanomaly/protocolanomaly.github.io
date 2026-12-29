@@ -64,6 +64,10 @@
   load(); setInterval(load, 300000);
   document.addEventListener('visibilitychange', load);
 
+  // Sketch and final artwork: the handle uncovers one or the other.
+  var swap = document.querySelector('.swap input');
+  if (swap) { var slide = function () { swap.parentNode.style.setProperty('--p', swap.value + '%'); }; swap.addEventListener('input', slide); slide(); }
+
   // The contact form. If sending fails, the message opens in the visitor's own mail app, so nothing typed is lost.
   var form = document.querySelector('.write'), said = form && form.querySelector('.said'), opened = Date.now();
   if (form) form.addEventListener('submit', function (e) {

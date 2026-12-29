@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="../assets/lang.js?v=318ac542"></script>
-<script src="../assets/page.js?v=318ac542" defer></script>
-<script src="../assets/pets.js?v=318ac542" defer></script>
+<script src="../assets/lang.js?v=ac9977a6"></script>
+<script src="../assets/page.js?v=ac9977a6" defer></script>
+<script src="../assets/pets.js?v=ac9977a6" defer></script>
 <title>Protocol: Anomaly | Spilstudie på Roblox fra Italien</title>
 <meta name="description" content="Protocol: Anomaly er CookleDeveIoper og Nexvon, et lille spilstudie fra Italien. Vi laver Roblox-spil som Detective Duck og bygger spil og baner for brands.">
 <link rel="canonical" href="https://protocolanomaly.com/da/">
@@ -144,7 +144,13 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}
 .brands .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,88px);align-items:end}.brands .top p{font-size:20px;line-height:1.5}
 .brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(20px,3vw,40px)}
-.sk{margin:clamp(32px,4vw,48px) 0 16px}.sketches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sketches img{display:block;width:100%;height:auto;aspect-ratio:1200/638;object-fit:cover}
+.sk{margin:clamp(32px,4vw,48px) 0 16px}ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{position:relative;counter-increment:s;padding-top:48px;display:flex;flex-direction:column;min-width:0}.steps li::before{content:counter(s);position:absolute;top:0;inset-inline-start:0;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:16px;inset-inline-start:34px;width:calc(100% - 14px);height:2px;background:var(--blue)}.steps b{font-weight:800;font-size:clamp(14px,1.5vw,18px);line-height:1.3;margin-bottom:10px;hyphens:auto;overflow-wrap:anywhere}
+.steps img{display:block;width:100%;height:auto;margin-top:auto;aspect-ratio:16/9;object-fit:cover;background:#3d3d3d}.steps img[src*=still]{object-fit:contain;padding:8px}
+.swap{margin:clamp(28px,4vw,44px) 0 0}.swap>div{position:relative;--p:50%;overflow:hidden}.swap img{display:block;width:100%;height:auto}.swap .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.swap i{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;pointer-events:none}.swap i::after{content:"↔︎";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--blue);color:#fff;font:800 22px/48px system-ui,sans-serif;text-align:center}
+.swap input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.swap input:focus-visible~*,.swap>div:focus-within{outline:3px solid var(--blue);outline-offset:3px}.swap figcaption{margin-top:12px;font-size:16px}
 .brands li{border-top:2px solid #4a5bb5;padding-top:18px;font-size:21px;line-height:1.3;font-weight:800}
 
 .award .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
@@ -188,7 +194,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
  .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.stats dl div:first-child{grid-column:1/-1}.contact .pet{width:min(66vw,280px)}
 }
 @media(max-width:640px){
- body{font-size:16px}.grid,.duo,.sketches{grid-template-columns:minmax(0,1fr)}.brands ul{gap:20px 14px}.brands li{font-size:17px;padding-top:14px;hyphens:auto;overflow-wrap:break-word;min-width:0}
+ body{font-size:16px}ol.steps{gap:0;grid-template-columns:minmax(0,1fr)}.steps b{font-size:18px}.steps li{padding:4px 0 28px;padding-inline-start:50px}.steps li:not(:last-child)::after{top:34px;bottom:0;inset-inline-start:16px;width:2px;height:auto}.steps li:last-child{padding-bottom:0}.grid,.duo{grid-template-columns:minmax(0,1fr)}.brands ul{gap:20px 14px}.brands li{font-size:17px;padding-top:14px;hyphens:auto;overflow-wrap:break-word;min-width:0}
  .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 30%;padding:0 6px}.axes{top:auto;right:auto;left:4px;bottom:58px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(88vw,380px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
 }
 @media(max-width:350px){.stats dd{font-size:21px}.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
@@ -209,7 +215,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
 <h1>Roblox-spil til spillere og brands</h1>
 <p>Vi er CookleDeveIoper og Nexvon fra Italien. Vi laver krimi- og escape room-spil.</p>
 <div class="btns"><a class="btn" href="#games">Spil vores spil</a><a class="btn two" href="#brands">Idéer &amp; brands</a></div></div>
-<div class="zoo" aria-hidden="true"><span class="pet duck" data-m="duck" data-yaw="-0.5"><img src="../assets/duck-still.webp?v=318ac542" width="640" height="640" alt=""></span><span class="pet raccoon" data-m="raccoon" data-yaw="0.55"><img src="../assets/raccoon-still.webp?v=318ac542" width="640" height="640" alt=""></span><span class="pet mouse" data-m="mouse" data-yaw="-0.35"><img src="../assets/mouse-still.webp?v=318ac542" width="640" height="640" alt=""></span></div>
+<div class="zoo" aria-hidden="true"><span class="pet duck" data-m="duck" data-yaw="-0.5"><img src="../assets/duck-still.webp?v=ac9977a6" width="640" height="640" alt=""></span><span class="pet raccoon" data-m="raccoon" data-yaw="0.55"><img src="../assets/raccoon-still.webp?v=ac9977a6" width="640" height="640" alt=""></span><span class="pet mouse" data-m="mouse" data-yaw="-0.35"><img src="../assets/mouse-still.webp?v=ac9977a6" width="640" height="640" alt=""></span></div>
 </div></section>
 
 <section class="band stats"><div class="w">
@@ -239,14 +245,15 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
 <section class="band soft" id="portfolio"><div class="w">
 <h2>Portfolio</h2><p class="under">Vores 3D-modeller. Træk for at dreje dem.</p>
 <div class="viewer">
-<div class="stage" tabindex="0" role="img" aria-label="Vores 3D-modeller. Træk for at dreje dem."><img src="../assets/duck-still.webp?v=318ac542" width="640" height="640" loading="lazy" alt=""></div>
+<div class="stage" tabindex="0" role="img" aria-label="Vores 3D-modeller. Træk for at dreje dem."><img src="../assets/duck-still.webp?v=ac9977a6" width="640" height="640" loading="lazy" alt=""></div>
 <div class="pick"><button type="button" data-m="duck" data-yaw="-0.6" data-tilt="0.22" aria-pressed="true">And</button><button type="button" data-m="raccoon" data-yaw="0.6" data-tilt="0.25" aria-pressed="false">Vaskebjørn</button><button type="button" data-m="mouse" data-yaw="-0.4" data-tilt="0.18" aria-pressed="false">Mus</button><button type="button" data-m="pie" data-yaw="0.5" data-tilt="0.72" aria-pressed="false">Tærte</button><button type="button" data-m="woodsword" data-yaw="0.45" data-tilt="0.12" aria-pressed="false">Træsværd</button><button type="button" data-m="sword" data-yaw="0.45" data-tilt="0.12" aria-pressed="false">Sværd</button><button type="button" data-m="chest" data-photo aria-pressed="false">Skattekiste</button><button type="button" data-m="rifle" data-photo aria-pressed="false">Sniper</button><button type="button" data-m="knife" data-photo aria-pressed="false">Kniv</button></div>
 <div class="views"><button type="button" data-view="color" aria-pressed="true">Farve</button><button type="button" data-view="clay" aria-pressed="false">Clay</button></div>
 <svg class="axes" viewBox="-38 -38 76 76" aria-hidden="true"><g><path stroke="#ff3352" stroke-width="2.5"/><g><circle r="8.5" fill="#ff3352"/><text y="3.8" text-anchor="middle">X</text></g></g><g><path stroke="#8bdc00" stroke-width="2.5"/><g><circle r="8.5" fill="#8bdc00"/><text y="3.8" text-anchor="middle">Y</text></g></g><g><path stroke="#2890ff" stroke-width="2.5"/><g><circle r="8.5" fill="#2890ff"/><text y="3.8" text-anchor="middle">Z</text></g></g></svg>
 <div class="zoom"><button type="button" class="in" aria-label="Zoom ind">+</button><button type="button" class="out" aria-label="Zoom ud">−</button></div>
 </div>
-<h3 class="sk">Konceptkunst</h3>
-<div class="sketches"><img src="../assets/sketch-duck.webp" width="1200" height="638" loading="lazy" alt="Skitse af en and med detektivhat, der følger fodspor i sneen foran en port"><img src="../assets/sketch-mouse.webp" width="958" height="508" loading="lazy" alt="Skitse af en mus over for en troldmand, der svæver på en stormfuld himmel"></div>
+<h3 class="sk">Fra koncept til færdigt spil</h3>
+<ol class="steps"><li><b>Konceptkunst</b><img src="../assets/sketch-mouse.webp?v=ac9977a6" width="958" height="508" loading="lazy" alt="Skitse af en mus over for en troldmand, der svæver på en stormfuld himmel"></li><li><b>3D-model</b><img src="../assets/mouse-still.webp?v=ac9977a6" width="640" height="640" loading="lazy" alt=""></li><li><b>Illustration</b><img src="../assets/bring-back-the-sun-sandwich.webp?v=ac9977a6" width="725" height="408" loading="lazy" alt=""></li><li><b>I spillet</b><img src="../assets/ingame-mouse.webp?v=ac9977a6" width="800" height="450" loading="lazy" alt="Bring Back The Sun!"></li></ol>
+<figure class="swap"><div dir="ltr"><img src="../assets/final-duck.webp" width="1200" height="638" loading="lazy" alt="Detective Duck"><img class="top" src="../assets/sketch-duck.webp" width="1200" height="638" loading="lazy" alt="Skitse af en and med detektivhat, der følger fodspor i sneen foran en port"><i></i><input type="range" min="0" max="100" value="50" aria-label="Træk for at gå fra skitse til færdigt billede"></div><figcaption>Træk for at gå fra skitse til færdigt billede</figcaption></figure>
 </div></section>
 
 <section class="band navy brands" id="brands"><div class="w">
@@ -299,7 +306,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
 <div class="btns"><button class="btn" type="submit">Send</button></div>
 <p class="small">Vi bruger kun din mailadresse til at svare dig.</p><p class="said" role="status" hidden></p>
 </form></div>
-<div class="side"><div aria-hidden="true"><span class="pet mouse" data-m="mouse" data-yaw="-0.45"><img src="../assets/mouse-still.webp?v=318ac542" width="640" height="640" loading="lazy" alt=""></span></div></div>
+<div class="side"><div aria-hidden="true"><span class="pet mouse" data-m="mouse" data-yaw="-0.45"><img src="../assets/mouse-still.webp?v=ac9977a6" width="640" height="640" loading="lazy" alt=""></span></div></div>
 </div></section>
 </main>
 <footer><div class="w">
