@@ -24,7 +24,7 @@ The domain is registered at Cloudflare. DNS: `CNAME @` and `CNAME www`, both to 
 `api.protocolanomaly.com` reads players and visits from Roblox every 10 minutes, and sends the contact form to protocolanomaly@gmail.com without storing it. Publish it with `npx wrangler deploy` inside `worker/`. Email Routing must be on for the domain and the inbox confirmed once.
 
 - `page.js` shows the players, the 24-hour chart, the total visits and the current month in the story. If the player data is over 90 minutes old, those numbers are hidden.
-- If the service does not answer, the page uses `players.json` from the `data` branch, written by `.github/workflows/players.yml` and `players.py`, and the form opens the visitor's mail app.
+- If the service does not answer, the page uses `players.json` from the `data` branch, last written by hand with `.github/workflows/players.yml` (its timer is off since the service runs), and the form opens the visitor's mail app.
 - A new game goes in `GAMES` in `worker/worker.js`, `players.py` and `build.mjs`, with the same id.
 - A new milestone in the story: add its month to `STORY` in `build.mjs` and its text to every language file. The last point is always the current month.
 - Slideshow images and the video are listed per game in `build.mjs` (`slides`, `video`, `poster`), with files in `docs/assets`.
