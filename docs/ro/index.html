@@ -143,7 +143,8 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .axes{direction:ltr;position:absolute;top:112px;width:88px;pointer-events:none}.axes text{font-size:11px;font-weight:800;fill:#111}
 .axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}
 .brands .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,88px);align-items:end}.brands .top p{font-size:20px;line-height:1.5}
-.brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px)}
+.brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px)}
+.sk{margin:clamp(32px,4vw,48px) 0 16px}.sketches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sketches img{display:block;width:100%;height:auto;aspect-ratio:1200/638;object-fit:cover}
 .brands li{border-top:2px solid #4a5bb5;padding-top:18px}.brands li p{margin-top:8px;color:#d9dff5}
 
 .award .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
@@ -187,7 +188,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
  .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .pet{width:min(66vw,280px)}
 }
 @media(max-width:640px){
- body{font-size:16px}.grid,.duo,.brands ul{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
+ body{font-size:16px}.grid,.duo,.brands ul,.sketches{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
  .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 30%;padding:0 6px}.axes{top:auto;right:auto;left:4px;bottom:58px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(88vw,380px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
 }
 @media(max-width:350px){.stats dd{font-size:21px}.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
@@ -244,11 +245,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
 <svg class="axes" viewBox="-38 -38 76 76" aria-hidden="true"><g><path stroke="#ff3352" stroke-width="2.5"/><g><circle r="8.5" fill="#ff3352"/><text y="3.8" text-anchor="middle">X</text></g></g><g><path stroke="#8bdc00" stroke-width="2.5"/><g><circle r="8.5" fill="#8bdc00"/><text y="3.8" text-anchor="middle">Y</text></g></g><g><path stroke="#2890ff" stroke-width="2.5"/><g><circle r="8.5" fill="#2890ff"/><text y="3.8" text-anchor="middle">Z</text></g></g></svg>
 <div class="zoom"><button type="button" class="in" aria-label="Mărește">+</button><button type="button" class="out" aria-label="Micșorează">−</button></div>
 </div>
+<h3 class="sk">Concept art</h3>
+<div class="sketches"><img src="../assets/sketch-duck.webp" width="1200" height="638" loading="lazy" alt="Schiță cu o rață cu pălărie de detectiv care urmărește urme de pași în zăpadă, în fața unei porți"><img src="../assets/sketch-mouse.webp" width="958" height="508" loading="lazy" alt="Schiță cu un șoarece în fața unui vrăjitor care plutește pe un cer de furtună"></div>
 </div></section>
 
 <section class="band navy brands" id="brands"><div class="w">
 <div class="top"><h2>Ai o idee sau un brand de adus pe Roblox?</h2><p>Povestește-ne ce ai în minte. Noi proiectăm, construim și publicăm jocul.</p></div>
-<ul><li><h3>Jocuri la comandă</h3><p>Un joc gândit pentru ideea sau brandul tău, de la prima schiță până la lansare.</p></li><li><h3>Hărți și arene</h3><p>Locuri 3D de explorat sau în care să te întreci cu alții.</p></li><li><h3>Brandul tău în joc</h3><p>Produsul sau personajele tale într-un joc, inclusiv în cele pe care le avem deja pe Roblox.</p></li><li><h3>Spații de brand</h3><p>Un loc doar al tău pentru o lansare, un eveniment sau o campanie.</p></li></ul>
+<ul><li><h3>Jocuri la comandă</h3><p>Un joc gândit pentru ideea sau brandul tău, de la prima schiță până la lansare.</p></li><li><h3>Hărți și arene</h3><p>Locuri 3D de explorat sau în care să te întreci cu alții.</p></li><li><h3>Brandul tău în joc</h3><p>Produsul sau personajele tale într-un joc, inclusiv în cele pe care le avem deja pe Roblox.</p></li><li><h3>Spații de brand</h3><p>Un loc doar al tău pentru o lansare, un eveniment sau o campanie.</p></li><li><h3>Marketing</h3><p>Ne ocupăm și de o parte din marketingul jocului.</p></li><li><h3>Concept art și muzică</h3><p>Desenăm personajele și locurile înainte să le construim și creăm muzica jocului.</p></li></ul>
 <div class="btns"><a class="btn" href="#contact">Contactează-ne</a><a class="btn two" href="#games">Jocurile noastre</a></div>
 </div></section>
 

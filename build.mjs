@@ -205,7 +205,8 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .axes{direction:ltr;position:absolute;top:112px;width:88px;pointer-events:none}.axes text{font-size:11px;font-weight:800;fill:#111}
 .axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}
 .brands .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,88px);align-items:end}.brands .top p{font-size:20px;line-height:1.5}
-.brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px)}
+.brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px)}
+.sk{margin:clamp(32px,4vw,48px) 0 16px}.sketches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sketches img{display:block;width:100%;height:auto;aspect-ratio:1200/638;object-fit:cover}
 .brands li{border-top:2px solid #4a5bb5;padding-top:18px}.brands li p{margin-top:8px;color:#d9dff5}
 
 .award .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
@@ -249,7 +250,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
  .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .pet{width:min(66vw,280px)}
 }
 @media(max-width:640px){
- body{font-size:16px}.grid,.duo,.brands ul{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
+ body{font-size:16px}.grid,.duo,.brands ul,.sketches{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
  .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 30%;padding:0 6px}.axes{top:auto;right:auto;left:4px;bottom:58px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(88vw,380px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
 }
 @media(max-width:350px){.stats dd{font-size:21px}.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
@@ -369,11 +370,13 @@ ${show(duck)}
 <svg class="axes" viewBox="-38 -38 76 76" aria-hidden="true">${[['X', '#ff3352'], ['Y', '#8bdc00'], ['Z', '#2890ff']].map(([n, c]) => `<g><path stroke="${c}" stroke-width="2.5"/><g><circle r="8.5" fill="${c}"/><text y="3.8" text-anchor="middle">${n}</text></g></g>`).join('')}</svg>
 <div class="zoom"><button type="button" class="in" aria-label="${esc(t.zi)}">+</button><button type="button" class="out" aria-label="${esc(t.zo)}">−</button></div>
 </div>
+<h3 class="sk">${esc(t.caT)}</h3>
+<div class="sketches">${[['duck', 1200, 638, t.c1], ['mouse', 958, 508, t.c2]].map(([n, w, h, a]) => `<img src="${A}/sketch-${n}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(a)}">`).join('')}</div>
 </div></section>
 
 <section class="band navy brands" id="brands"><div class="w">
 <div class="top"><h2>${esc(t.wH)}</h2><p>${esc(t.wP)}</p></div>
-<ul>${[1, 2, 3, 4].map(i => `<li><h3>${esc(t[`w${i}t`])}</h3><p>${esc(t[`w${i}`])}</p></li>`).join('')}</ul>
+<ul>${[1, 2, 3, 4, 5, 6].map(i => `<li><h3>${esc(t[`w${i}t`])}</h3><p>${esc(t[`w${i}`])}</p></li>`).join('')}</ul>
 <div class="btns"><a class="btn" href="#contact">${esc(t.wB)}</a><a class="btn two" href="#games">${esc(t.gamesH)}</a></div>
 </div></section>
 

@@ -143,7 +143,8 @@ header nav a:hover,.langs summary:hover{color:var(--cyan)}
 .axes{direction:ltr;position:absolute;top:112px;width:88px;pointer-events:none}.axes text{font-size:11px;font-weight:800;fill:#111}
 .axes{right:14px}[dir=rtl] .axes{right:auto;left:14px}.zoom{position:absolute;inset-inline-end:12px;bottom:12px;display:grid;gap:1px}.zoom button{font-size:20px;padding:0}
 .brands .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(32px,6vw,88px);align-items:end}.brands .top p{font-size:20px;line-height:1.5}
-.brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,3vw,40px)}
+.brands ul{list-style:none;margin:clamp(32px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px)}
+.sk{margin:clamp(32px,4vw,48px) 0 16px}.sketches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.sketches img{display:block;width:100%;height:auto;aspect-ratio:1200/638;object-fit:cover}
 .brands li{border-top:2px solid #4a5bb5;padding-top:18px}.brands li p{margin-top:8px;color:#d9dff5}
 
 .award .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,88px);align-items:center}
@@ -187,7 +188,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
  .stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}.contact .pet{width:min(66vw,280px)}
 }
 @media(max-width:640px){
- body{font-size:16px}.grid,.duo,.brands ul{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
+ body{font-size:16px}.grid,.duo,.brands ul,.sketches{grid-template-columns:minmax(0,1fr)}.brands ul{gap:22px}
  .btns .btn{flex:1 1 100%}.viewer{display:flex;flex-direction:column}.pick,.views{position:static;flex-wrap:wrap;background:#282828}.pick{order:-1}.pick button,.views button{flex:1 1 30%;padding:0 6px}.axes{top:auto;right:auto;left:4px;bottom:58px;width:72px}[dir=rtl] .axes{left:auto;right:4px}.zoom{bottom:56px}.stage{height:min(88vw,380px)}.stage img{padding:12px}.g .btn,.lead-game .btn{width:100%}:root{--c:18px}
 }
 @media(max-width:350px){.stats dd{font-size:21px}.viewer button{font-size:12.5px;padding:0 3px}header nav a,.langs summary{padding:0 6px}}
@@ -244,11 +245,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{display:flex;alig
 <svg class="axes" viewBox="-38 -38 76 76" aria-hidden="true"><g><path stroke="#ff3352" stroke-width="2.5"/><g><circle r="8.5" fill="#ff3352"/><text y="3.8" text-anchor="middle">X</text></g></g><g><path stroke="#8bdc00" stroke-width="2.5"/><g><circle r="8.5" fill="#8bdc00"/><text y="3.8" text-anchor="middle">Y</text></g></g><g><path stroke="#2890ff" stroke-width="2.5"/><g><circle r="8.5" fill="#2890ff"/><text y="3.8" text-anchor="middle">Z</text></g></g></svg>
 <div class="zoom"><button type="button" class="in" aria-label="확대">+</button><button type="button" class="out" aria-label="축소">−</button></div>
 </div>
+<h3 class="sk">콘셉트 아트</h3>
+<div class="sketches"><img src="../assets/sketch-duck.webp" width="1200" height="638" loading="lazy" alt="탐정 모자를 쓴 오리가 대문 앞 눈 위의 발자국을 따라가는 스케치"><img src="../assets/sketch-mouse.webp" width="958" height="508" loading="lazy" alt="폭풍 치는 하늘에 떠 있는 마법사와 마주한 쥐 스케치"></div>
 </div></section>
 
 <section class="band navy brands" id="brands"><div class="w">
 <div class="top"><h2>아이디어나 브랜드를 Roblox에서 선보이고 싶으신가요?</h2><p>아이디어를 들려주세요. 디자인부터 제작, 출시까지 저희가 맡을게요.</p></div>
-<ul><li><h3>맞춤 제작 게임</h3><p>아이디어나 브랜드에 꼭 맞는 게임을 첫 스케치부터 출시까지 만들어 드려요.</p></li><li><h3>맵과 경기장</h3><p>플레이어가 탐험하거나 대결하는 3D 공간을 만들어요.</p></li><li><h3>브랜드 콜라보</h3><p>제품이나 캐릭터를 게임 속에 넣어 드려요. 지금 운영 중인 저희 게임에도 넣을 수 있어요.</p></li><li><h3>브랜드 체험 공간</h3><p>신제품 출시, 이벤트, 캠페인을 위한 전용 공간을 만들어요.</p></li></ul>
+<ul><li><h3>맞춤 제작 게임</h3><p>아이디어나 브랜드에 꼭 맞는 게임을 첫 스케치부터 출시까지 만들어 드려요.</p></li><li><h3>맵과 경기장</h3><p>플레이어가 탐험하거나 대결하는 3D 공간을 만들어요.</p></li><li><h3>브랜드 콜라보</h3><p>제품이나 캐릭터를 게임 속에 넣어 드려요. 지금 운영 중인 저희 게임에도 넣을 수 있어요.</p></li><li><h3>브랜드 체험 공간</h3><p>신제품 출시, 이벤트, 캠페인을 위한 전용 공간을 만들어요.</p></li><li><h3>마케팅</h3><p>게임 마케팅도 일부 맡아서 해 드려요.</p></li><li><h3>콘셉트 아트와 사운드트랙</h3><p>캐릭터와 장소를 만들기 전에 먼저 그려 보고, 게임 음악도 만들어요.</p></li></ul>
 <div class="btns"><a class="btn" href="#contact">문의하기</a><a class="btn two" href="#games">저희가 만든 게임</a></div>
 </div></section>
 
