@@ -1,13 +1,15 @@
 // api.protocolanomaly.com
 // GET /          people playing now, 7 days of totals and all visits (read from Roblox every 10 minutes)
 // POST /contact  sends the contact form to our inbox; nothing is stored
-const GAMES = { 'detective-duck': 8851542818, 'bring-back-the-sun': 10107313561, 'anomaly-escape-room': 8464771979, 'mindlock-escape-room': 7455943862, 'robber-raccoon': 9886892641 };
+const GAMES = { 'detective-duck': 8851542818, 'bring-back-the-sun': 10107313561, 'anomaly-escape-room': 8464771979, 'mindlock-escape-room': 7455943862, 'robber-raccoon': 10796257802 };
+// The first Robber Raccoon place, now closed: its visits still count in the total.
+const CLOSED = [9886892641];
 const OLD = 'https://raw.githubusercontent.com/protocolanomaly/protocolanomaly.github.io/data/players.json';
 
 async function save(env) {
   // A failed read throws, so the history is never overwritten because of a hiccup.
   const before = await env.PLAYERS.get('now', 'json') || await (await fetch(OLD)).json();
-  const r = await fetch('https://games.roblox.com/v1/games?universeIds=' + Object.values(GAMES).join());
+  const r = await fetch('https://games.roblox.com/v1/games?universeIds=' + [...Object.values(GAMES), ...CLOSED].join());
   if (!r.ok) throw new Error('Roblox answered ' + r.status);
   const data = (await r.json()).data, live = Object.fromEntries(data.map(g => [g.id, g.playing])), visits = data.reduce((a, g) => a + g.visits, 0);
   const games = Object.fromEntries(Object.entries(GAMES).map(([k, id]) => [k, live[id]]));

@@ -1,6 +1,6 @@
 """Writes players.json: people playing now per game, plus the last 7 days of totals."""
 import json, os, time, urllib.request
-GAMES = {'detective-duck': 8851542818, 'bring-back-the-sun': 10107313561, 'anomaly-escape-room': 8464771979, 'mindlock-escape-room': 7455943862, 'robber-raccoon': 9886892641}
+GAMES = {'detective-duck': 8851542818, 'bring-back-the-sun': 10107313561, 'anomaly-escape-room': 8464771979, 'mindlock-escape-room': 7455943862, 'robber-raccoon': 10796257802}
 def get(url):
     for i in range(4):
         try:
