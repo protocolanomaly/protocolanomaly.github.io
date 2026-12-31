@@ -21,7 +21,7 @@ The domain is registered at Cloudflare. DNS: `CNAME @` and `CNAME www`, both to 
 
 ## Cloudflare service (`worker/`)
 
-`api.protocolanomaly.com` reads players and visits from Roblox every 10 minutes, and sends the contact form to protocolanomaly@gmail.com without storing it. Publish it with `npx wrangler deploy` inside `worker/`. Email Routing must be on for the domain and the inbox confirmed once.
+`api.protocolanomaly.com` reads players and visits from Roblox every 10 minutes, and sends the contact form to protocolanomaly@gmail.com without storing it. `contact@protocolanomaly.com` is a Cloudflare Email Routing rule that forwards to the same inbox. Publish it with `npx wrangler deploy` inside `worker/`. Email Routing must be on for the domain and the inbox confirmed once.
 
 - `page.js` shows the players, the 24-hour chart, the total visits and the current month in the story. If the player data is over 90 minutes old, those numbers are hidden.
 - If the service does not answer, the page uses `players.json` from the `data` branch, last written by hand with `.github/workflows/players.yml` (its timer is off since the service runs), and the form opens the visitor's mail app.

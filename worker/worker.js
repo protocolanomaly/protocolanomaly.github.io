@@ -31,7 +31,7 @@ async function contact(request, env) {
   const ok = (s, max) => typeof s === 'string' && s.trim() && s.length <= max;
   if (!ok(m.email, 200) || !/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(m.email) || !ok(m.title, 150) || !ok(m.text, 5000)) return answer(400);
   try {
-    await env.EMAIL.send({ to: env.INBOX, from: { email: 'site@protocolanomaly.com', name: 'Protocol: Anomaly website' }, replyTo: m.email, subject: '[Site] ' + m.title.replace(/\s+/g, ' '), text: `From: ${m.email}\n\n${m.text}` });
+    await env.EMAIL.send({ to: env.INBOX, from: { email: 'contact@protocolanomaly.com', name: 'Protocol: Anomaly website' }, replyTo: m.email, subject: '[Site] ' + m.title.replace(/\s+/g, ' '), text: `From: ${m.email}\n\n${m.text}` });
   } catch (e) { console.error('mail', e.code || e.message); return answer(502); }
   return answer(204);
 }

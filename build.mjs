@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 
 const SITE_URL = (process.env.SITE_URL || 'https://protocolanomaly.com').replace(/\/$/, '');
 const HERE = dirname(fileURLToPath(import.meta.url)), OUT = join(HERE, 'docs');
-const EMAIL = 'protocolanomaly@gmail.com';
+const EMAIL = 'contact@protocolanomaly.com';
 const UPDATED = '2026-12-28';
 
 const LINKS = {
